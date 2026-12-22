@@ -61,7 +61,7 @@ export class UserService {
                 .toFormat('webp', { quality: 80 })
                 .toBuffer();
         } catch (error) {
-            this.logger.warn(`Converting the profile picture failed: ${String(error)}`);
+            this.logger.warn({ err: error }, 'Converting the profile picture failed');
             throw new HTTPError({ statusCode: HttpStatusCode.BAD_REQUEST, message: 'Invalid image' });
         }
     }

@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import fastifyAccepts from '@fastify/accepts';
 import { fastifyCookie } from '@fastify/cookie';
 import fastifyCors from '@fastify/cors';
@@ -15,14 +16,16 @@ import { AppConfigService } from '@/config/app-config.service';
 import { initSentry } from '@/sentry';
 import { ExceptionFilter } from '@/util/exception.filter';
 import { DisabledRouteInterceptor } from '@/util/interceptors/disable-route-interceptor';
-import { WinstonLogger } from '@/util/logging/winston.logger';
-import { serveFrontend } from '@/util/middleware/frontend.middleware';
-
-const customLogger = new WinstonLogger();
+import { createApplicationLogger } from '@/util/logging/application-logger';
+import { exitAfterLoggingUncaughtExceptions } from '@/util/logging/exit-after-logging-uncaught-exceptions';
+import { createServeFrontendMiddleware } from '@/util/middleware/frontend.middleware';
 
 async function bootstrap() {
-    const app = await NestFactory.create<NestFastifyApplication>(AppModule, new FastifyAdapter(), {
-        logger: customLogger,
+    exitAfterLoggingUncaughtExceptions();
+
+    const fastifyAdapter = new FastifyAdapter({ genReqId: () => randomUUID() });
+    const app = await NestFactory.create<NestFastifyApplication>(AppModule, fastifyAdapter, {
+        logger: createApplicationLogger(),
         bodyParser: false,
     });
     await app.register(fastifyMultipart);
@@ -57,7 +60,7 @@ async function bootstrap() {
     await app.register(fastifyJwt, {
         secret: appConfigService.jwtTokenSecret,
     });
-    app.use(serveFrontend);
+    app.use(createServeFrontendMiddleware());
 
     await app.listen(appConfigService.port, appConfigService.host);
 }

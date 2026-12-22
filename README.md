@@ -26,7 +26,7 @@ The boilerplate project aims to provide a solid production-ready foundation for 
 - **Diagnostic Tools**: Optional support for monitoring and debugging.
     - **Sentry**: Monitor and fix crashes in real-time.
     - **Plausible**: Track user interactions without compromising privacy.
-    - **Logging**: Log errors and other important events to the console or remote logging services.
+    - **Logging**: Structured JSON logs on stdout, ready for any log collector.
 
 ## Getting Started
 
@@ -102,4 +102,21 @@ volumes:
 
 ## Logging
 
-This application uses [Winston](https://github.com/winstonjs/winston) for logging. The logging can be configured to put logs to the console or to a remote logging service like [SigNoz](https://signoz.io/). If `LOGGING_OTEL_URL` is set, the application will put logs to the remote logging service. You can add `LOGGING_OTEL_HEADERS` if you need to add additional headers to the logs. Currently the remote logging service is only tested with a on premises SigNoz instance. If you need different logging behavior, you can implement your own solution by editing the `src/util/logging/otel.transport.ts` file.
+The server logs with [Pino](https://getpino.io/) through [nestjs-pino](https://github.com/iamolegga/nestjs-pino) and only writes to stdout. Shipping the logs somewhere is the job of the environment, for example a collector that reads the output of all containers.
+
+- With `NODE_ENV=development` the output is formatted for humans. Otherwise every event is one line of JSON.
+- `LOG_LEVEL` sets the lowest level that is logged. The default is `info`.
+- Every API request is logged with its id, method, path, status code and duration, except for the health check. All other logs written during a request carry the same `req.id`.
+- Headers, query strings and extra fields of errors are never logged, because they can contain tokens. Fields with names like `password` or `token` are redacted.
+- Uncaught exceptions and unhandled promise rejections are logged as `fatal` before the process exits.
+
+Use the logger of NestJS instead of `console.*` and pass data as an object, so that it stays searchable:
+
+```ts
+private readonly logger = new Logger(FileService.name);
+
+this.logger.log({ fileUuid }, 'File saved');
+this.logger.error({ err: error }, 'Reading the file failed');
+```
+
+Do not log personal data such as email addresses. The configuration is in `apps/server/src/util/logging/application-logger.ts`.

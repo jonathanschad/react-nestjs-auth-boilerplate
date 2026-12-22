@@ -1,6 +1,6 @@
 import { type ArgumentsHost, Catch, type ExceptionFilter as NestExceptionFilter } from '@nestjs/common';
 import { SentryExceptionCaptured } from '@sentry/nestjs';
-import type { FastifyReply, FastifyRequest } from 'fastify';
+import type { FastifyReply } from 'fastify';
 
 import { logDetailedError } from '@/util/error-logger';
 import { convertToFrontendError } from '@/util/orpc-error';
@@ -10,13 +10,12 @@ import { convertToFrontendError } from '@/util/orpc-error';
 export class ExceptionFilter implements NestExceptionFilter {
     @SentryExceptionCaptured()
     catch(exception: unknown, host: ArgumentsHost) {
-        const ctx = host.switchToHttp();
-        const response = ctx.getResponse<FastifyReply>();
-        const request = ctx.getRequest<FastifyRequest>();
+        const response = host.switchToHttp().getResponse<FastifyReply>();
         const frontendError = convertToFrontendError(exception);
 
+        // Expected errors are already visible in the log line of the request
         if (frontendError.status >= 500) {
-            logDetailedError({ error: exception, request, statusCode: frontendError.status });
+            logDetailedError({ error: exception, statusCode: frontendError.status });
         }
 
         void response.status(frontendError.status).send(frontendError.toJSON());

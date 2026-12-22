@@ -13,7 +13,12 @@ export const initSentry = (appConfigService: AppConfigService) => {
         environment: appConfigService.nodeEnv,
         release: `react-nestjs-boilerplate@${packageJson.version}`,
         dsn: appConfigService.sentryBackendDsn,
-        integrations: [nodeProfilingIntegration()],
+        integrations: (defaultIntegrations) => [
+            // It would print plain text and keep the process running. Without it, unhandled rejections become
+            // uncaught exceptions, which Sentry reports as well.
+            ...defaultIntegrations.filter(({ name }) => name !== 'OnUnhandledRejection'),
+            nodeProfilingIntegration(),
+        ],
         tracesSampleRate: 1.0,
     });
 };

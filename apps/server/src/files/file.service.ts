@@ -25,7 +25,7 @@ export class FileService {
         try {
             return this.storageService.getFile(dbFile);
         } catch (error) {
-            this.logger.error('Error while reading file', error);
+            this.logger.error({ err: error }, 'Error while reading file');
             throw new HTTPError({ statusCode: HttpStatusCode.NOT_FOUND, message: 'Could not read file' });
         }
     }

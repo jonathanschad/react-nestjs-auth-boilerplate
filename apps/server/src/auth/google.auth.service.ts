@@ -68,8 +68,6 @@ export class GoogleAuthService {
             },
         );
 
-        console.log('Google User Profile:', profile);
-
         return profile;
     }
 
