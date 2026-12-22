@@ -39,20 +39,12 @@ export class UserController {
                 message: 'Cannot upload the same profile picture twice',
             });
         }
-        try {
-            const fileBuffer = await file.toBuffer();
 
-            await this.userService.updateUserProfilePicture({
-                fileBuffer,
-                fileUuid: idempotencyKey,
-                user,
-            });
-
-            return;
-        } catch (error) {
-            console.error('Error compressing image:', error);
-            throw new HTTPError({ statusCode: HttpStatus.BAD_REQUEST, message: 'Invalid image' });
-        }
+        await this.userService.updateUserProfilePicture({
+            fileBuffer: await file.toBuffer(),
+            fileUuid: idempotencyKey,
+            user,
+        });
     }
 
     @Implement(api.user.updateUser)

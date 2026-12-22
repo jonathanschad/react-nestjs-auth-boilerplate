@@ -94,7 +94,7 @@ export const signupContract = oc.prefix('/signup').router({
     verifyEmailToken: oc
         .route({ method: 'GET', path: '/verify-email-token' })
         .input(verifyEmailTokenQuerySchema)
-        .output(z.object({ success: z.boolean() })),
+        .output(loginResponseSchema),
     resendVerification: oc
         .route({ method: 'POST', path: '/resend-verification' })
         .input(resendVerificationRequestSchema)

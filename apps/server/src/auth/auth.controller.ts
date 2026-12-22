@@ -50,26 +50,21 @@ export class AuthController {
     @Implement(api.auth.refreshToken)
     public refreshToken(@Req() req: FastifyRequest, @Res() res: FastifyReply) {
         return implement(api.auth.refreshToken).handler(async () => {
-            try {
-                const refreshToken = this.jwtService.extractRefreshTokenFromCookie(req);
-                if (!refreshToken) {
-                    throw new InvalidRefreshTokenError();
-                }
-                const refreshTokenDb = await this.refreshTokenService.findRefreshToken(refreshToken);
-                if (!refreshTokenDb) {
-                    throw new InvalidRefreshTokenError();
-                }
-
-                const accessToken = await this.authService.signInUser({
-                    res: res,
-                    user: refreshTokenDb.user,
-                    refreshToken: refreshTokenDb.token,
-                    remember: refreshTokenDb.rememberUser,
-                });
-                return accessToken;
-            } catch (_error) {
+            const refreshToken = this.jwtService.extractRefreshTokenFromCookie(req);
+            if (!refreshToken) {
                 throw new InvalidRefreshTokenError();
             }
+            const refreshTokenDb = await this.refreshTokenService.findRefreshToken(refreshToken);
+            if (!refreshTokenDb) {
+                throw new InvalidRefreshTokenError();
+            }
+
+            return await this.authService.signInUser({
+                res: res,
+                user: refreshTokenDb.user,
+                refreshToken: refreshTokenDb.token,
+                remember: refreshTokenDb.rememberUser,
+            });
         });
     }
 }

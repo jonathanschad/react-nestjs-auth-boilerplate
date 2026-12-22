@@ -1,4 +1,3 @@
-import assert from 'node:assert';
 import { type Language, UserState } from '@boilerplate/prisma';
 import { Injectable } from '@nestjs/common';
 import axios from 'axios';
@@ -131,7 +130,10 @@ export class GoogleAuthService {
         const databaseToken = await this.connectGoogleAccountTokenService.findConnectGoogleAccountToken(
             this.jwtService.getSha256Hash(decodedToken.secret),
         );
-        assert(databaseToken);
+        if (!databaseToken) {
+            throw new HTTPError({ statusCode: HttpStatusCode.BAD_REQUEST, message: 'Invalid token' });
+        }
+
         await this.connectGoogleAccountTokenService.invalidateConnectGoogleAccountTokensByUser(databaseToken.userId);
 
         const user = await this.databaseUserService.findByUuid(databaseToken.userId);

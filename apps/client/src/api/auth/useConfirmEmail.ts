@@ -5,7 +5,7 @@ import { client } from '@/api/client';
 export const confirmEmail = async ({ token }: { token?: string | null }) => {
     if (!token) return false;
     const response = await client.signup.verifyEmailToken({ token });
-    return response.success;
+    return Boolean(response.accessToken);
 };
 
 export const useConfirmEmail = (token?: string | null) => {

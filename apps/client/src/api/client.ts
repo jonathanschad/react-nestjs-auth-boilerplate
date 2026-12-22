@@ -27,12 +27,15 @@ export const renewAccessToken = async (): Promise<{ accessToken: string }> => {
 
         const result = await isRefreshingAccessTokenPromise;
 
+        if (!result.ok) {
+            throw new Error(`Refresh token request failed with status ${result.status}`);
+        }
+
         const data = z.object({ accessToken: z.string() }).parse(await result.json());
 
         useStore.getState().setAccessToken(data.accessToken);
         return data;
     } catch (error) {
-        console.error('Token refresh failed:', error);
         useStore.getState().setAccessToken(null);
 
         throw error;

@@ -16,6 +16,7 @@ import { PasswordModule } from '@/password/password.module';
 import { SignupModule } from '@/signup/signup.module';
 import { UserModule } from '@/user/user.module';
 import { logDetailedError } from '@/util/error-logger';
+import { convertToFrontendError } from '@/util/orpc-error';
 
 declare module '@orpc/nest' {
     /**
@@ -42,10 +43,10 @@ declare module '@orpc/nest' {
             useFactory: (request: FastifyRequest) => ({
                 interceptors: [
                     onError((error) => {
-                        logDetailedError({
-                            error,
-                            request,
-                        });
+                        const frontendError = convertToFrontendError(error);
+
+                        logDetailedError({ error, request, statusCode: frontendError.status });
+                        throw frontendError;
                     }),
                 ],
                 context: { request },
