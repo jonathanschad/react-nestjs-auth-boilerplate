@@ -9,6 +9,7 @@ import {
 import { Injectable, Logger } from '@nestjs/common';
 
 import { PrismaService } from '@/database/prisma.service';
+import HttpStatusCode, { HTTPError } from '@/util/httpHandlers';
 
 export const READ_PERMISSIONS: readonly FilePermissionType[] = [
     FilePermissionType.READ,
@@ -27,7 +28,7 @@ export const DELETE_PERMISSIONS: readonly FilePermissionType[] = [
 ] as const;
 export const CREATOR_PERMISSIONS: readonly FilePermissionType[] = [FilePermissionType.CREATOR] as const;
 
-export class PermissionError extends Error {
+export class PermissionError extends HTTPError {
     public user: User;
     public file: { id: string } | File;
     public filePermission?: FilePermission;
@@ -41,7 +42,7 @@ export class PermissionError extends Error {
         file: { id: string } | File;
         filePermission?: FilePermission;
     }) {
-        super('Permission denied');
+        super({ statusCode: HttpStatusCode.FORBIDDEN, message: 'Permission denied' });
 
         this.user = user;
         this.file = file;

@@ -1,11 +1,9 @@
-import { Language } from '@boilerplate/prisma';
 import { api } from '@boilerplate/types';
-import { logSomeStuff } from '@boilerplate/utils';
 import { Controller, Get, Req } from '@nestjs/common';
 import { Implement, implement } from '@orpc/nest';
 import type { FastifyRequest } from 'fastify';
+import { AppService } from '@/app.service';
 import licensesJSON from '@/assets/licenses.json';
-import privacyPolicy from '@/assets/privacy-policy';
 import { PublicRoute } from '@/auth/auth.guard';
 import { AppConfigService } from '@/config/app-config.service';
 import { SignupService } from '@/signup/signup.service';
@@ -15,6 +13,7 @@ import packageJson from '../package.json';
 @Controller()
 export class AppController {
     constructor(
+        private readonly appService: AppService,
         private readonly appConfigService: AppConfigService,
         private readonly signupService: SignupService,
     ) {}
@@ -31,8 +30,7 @@ export class AppController {
         return implement(api.misc.getPrivacyPolicy).handler(async () => {
             const language = this.signupService.getSupportedLanguageFromRequest(req);
 
-            const policy = privacyPolicy.get(language) ?? privacyPolicy.get(Language.EN);
-            return policy ?? '';
+            return this.appService.getPrivacyPolicy(language);
         });
     }
 
@@ -59,7 +57,6 @@ export class AppController {
     @PublicRoute()
     getHealth() {
         return implement(api.misc.health).handler(async () => {
-            logSomeStuff();
             return {
                 health: 'up',
                 version: packageJson.version,

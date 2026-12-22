@@ -1,4 +1,3 @@
-import assert from 'node:assert';
 import * as crypto from 'node:crypto';
 import type { User } from '@boilerplate/prisma';
 import { Injectable } from '@nestjs/common';
@@ -23,19 +22,16 @@ export class AuthService {
     ) {}
 
     public async signIn(res: FastifyReply, { email, password, remember }: SingInDTO) {
-        const FAIL_MESSAGE = 'Incorrect username or password.';
-        try {
-            const user = await this.databaseUserService.findByEmail(email);
-            assert(user);
+        const user = await this.databaseUserService.findByEmail(email);
 
-            if (!(await this.verifyPassword(user, password))) {
-                throw new HTTPError({ statusCode: HttpStatusCode.UNAUTHORIZED, message: FAIL_MESSAGE });
-            }
-            return await this.signInUser({ res, user, remember });
-        } catch (error) {
-            console.error(error);
-            throw new HTTPError({ statusCode: HttpStatusCode.UNAUTHORIZED, message: FAIL_MESSAGE });
+        if (!user || !(await this.verifyPassword(user, password))) {
+            throw new HTTPError({
+                statusCode: HttpStatusCode.UNAUTHORIZED,
+                message: 'Incorrect username or password.',
+            });
         }
+
+        return await this.signInUser({ res, user, remember });
     }
 
     public async logout({
@@ -104,11 +100,15 @@ export class AuthService {
     }
 
     public async verifyPassword(user: User, password: string): Promise<boolean> {
-        assert(user.salt);
-        assert(user.password);
+        // Users who have not completed their registration have no password yet
+        if (!user.salt || !user.password) {
+            return false;
+        }
+
         const hashedPassword = await this.hashPassword(password, user.salt);
 
-        return crypto.timingSafeEqual(user.password, hashedPassword);
+        // Google sign-ups store a random placeholder of another length, for which timingSafeEqual would throw
+        return user.password.length === hashedPassword.length && crypto.timingSafeEqual(user.password, hashedPassword);
     }
 
     private setRefreshTokenCookie(res: FastifyReply, refreshToken: string, remember?: boolean) {

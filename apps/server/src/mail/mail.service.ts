@@ -1,6 +1,6 @@
 import * as path from 'node:path';
 import type { Language } from '@boilerplate/prisma';
-import { Injectable } from '@nestjs/common';
+import { Injectable, Logger } from '@nestjs/common';
 import { renderToStaticMarkup, type TReaderDocument } from '@usewaypoint/email-builder';
 import * as nodemailer from 'nodemailer';
 import type { Attachment } from 'nodemailer/lib/mailer';
@@ -28,6 +28,7 @@ export interface EmailTranslation {
 
 @Injectable()
 export class MailService {
+    private readonly logger = new Logger(MailService.name);
     private readonly transporter: nodemailer.Transporter<SMTPTransport.SentMessageInfo>;
 
     constructor(
@@ -146,9 +147,11 @@ export class MailService {
 
         this.transporter.sendMail(mailOptions, (error) => {
             if (error) {
-                console.error(`Error sending email: ${error}`);
+                // Mail servers repeat the recipient in their error messages
+                const reason = error.message.replaceAll(options.email, '[recipient]');
+                this.logger.error({ template: email, reason }, 'Sending email failed');
             } else {
-                console.log(`${String(email)} Email sent to ${options.email}`);
+                this.logger.log({ template: email }, 'Email sent');
             }
         });
     }

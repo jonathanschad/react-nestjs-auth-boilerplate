@@ -1,5 +1,5 @@
 import { api } from '@boilerplate/types';
-import { Controller, HttpCode, HttpStatus, Req, Res } from '@nestjs/common';
+import { Controller, HttpCode, HttpStatus, Logger, Req, Res } from '@nestjs/common';
 import { Implement, implement } from '@orpc/nest';
 import type { FastifyReply, FastifyRequest } from 'fastify';
 
@@ -13,6 +13,8 @@ import { HTTPError } from '@/util/httpHandlers';
 
 @Controller()
 export class GoogleAuthController {
+    private readonly logger = new Logger(GoogleAuthController.name);
+
     constructor(
         private readonly appConfigService: AppConfigService,
         private readonly googleOAuthService: GoogleAuthService,
@@ -77,7 +79,7 @@ export class GoogleAuthController {
 
                 return { headers: { location: callbackUrl } };
             } catch (error) {
-                console.error('Error during Google OAuth callback:', error);
+                this.logger.error({ err: error }, 'Google OAuth callback failed');
                 const errorUrl = new URL('/login', this.appConfigService.frontendPublicUrl).href;
                 return { headers: { location: errorUrl } };
             }

@@ -1,5 +1,4 @@
 import { Logger } from '@nestjs/common';
-import type { FastifyRequest } from 'fastify';
 import { type ZodError } from 'zod';
 
 const logger = new Logger('ErrorLogger');
@@ -14,18 +13,17 @@ function isZodError(value: unknown): value is ZodError {
 }
 
 function formatZodIssue(issue: ZodError['issues'][number]): string {
-    return `Path: ${issue.path.join('.')}, Message: ${issue.message}, Received: ${'received' in issue ? String(issue.received) : undefined}`;
+    return `Path: ${issue.path.join('.')}, Message: ${issue.message}`;
 }
 
-export function logDetailedError({ error }: { error: unknown; request: FastifyRequest; statusCode?: number }) {
-    if (error instanceof Error && isZodError(error.cause)) {
-        const zodError = error.cause;
-        const formattedErrors = zodError.issues.map(formatZodIssue);
+/** The logger adds the id, method and path of the current request on its own. */
+export function logDetailedError({ error, statusCode }: { error: unknown; statusCode: number }) {
+    const level = statusCode >= 500 ? 'error' : 'warn';
 
-        logger.error('Zod validation failed:', formattedErrors);
+    if (error instanceof Error && isZodError(error.cause)) {
+        logger[level]({ validationIssues: error.cause.issues.map(formatZodIssue) }, 'Zod validation failed');
         return;
     }
 
-    // Log other errors normally
-    logger.error(error, error instanceof Error ? error.stack : undefined);
+    logger[level]({ err: error }, 'Request failed');
 }

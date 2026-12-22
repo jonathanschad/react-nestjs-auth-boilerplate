@@ -2,7 +2,6 @@ import { join } from 'node:path';
 import { type File, type FileAccess, type User, UserState } from '@boilerplate/prisma';
 import type { MultipartFile } from '@fastify/multipart';
 import { Injectable, Logger, type StreamableFile } from '@nestjs/common';
-import sharp from 'sharp';
 
 import { DatabaseFileService } from '@/database/database-file/database-file.service';
 import { FileUploadResponse, StorageService } from '@/files/storage.service';
@@ -26,7 +25,7 @@ export class FileService {
         try {
             return this.storageService.getFile(dbFile);
         } catch (error) {
-            this.logger.error('Error while reading file', error);
+            this.logger.error({ err: error }, 'Error while reading file');
             throw new HTTPError({ statusCode: HttpStatusCode.NOT_FOUND, message: 'Could not read file' });
         }
     }
@@ -37,7 +36,7 @@ export class FileService {
         fileUuid,
         fileAccess,
     }: {
-        file: MultipartFile | { filename: string; file: sharp.Sharp; mimetype: string };
+        file: MultipartFile | { filename: string; file: Buffer; mimetype: string };
         fileUuid: string;
         user: User;
         fileAccess?: FileAccess;
@@ -49,9 +48,9 @@ export class FileService {
         const filePath = join(user.id, `${fileUuid}-${file.filename}`);
 
         let fileCreateInput: FileUploadResponse;
-        if (file.file instanceof sharp) {
+        if (Buffer.isBuffer(file.file)) {
             fileCreateInput = await this.storageService.saveFile({
-                file: await (file.file as sharp.Sharp).toBuffer(),
+                file: file.file,
                 path: filePath,
                 contentType: file.mimetype,
             });
