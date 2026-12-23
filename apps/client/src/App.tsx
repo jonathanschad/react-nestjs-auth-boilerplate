@@ -1,4 +1,4 @@
-import { QueryClient, QueryClientProvider } from 'react-query';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 import '@/i18n/i18n';
 import '/node_modules/flag-icons/css/flag-icons.min.css';

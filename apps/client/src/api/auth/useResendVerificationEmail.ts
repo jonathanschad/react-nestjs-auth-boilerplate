@@ -1,4 +1,4 @@
-import { useMutation } from 'react-query';
+import { useMutation } from '@tanstack/react-query';
 import { client } from '@/api/client';
 
 export const resendVerificationEmail = async ({ email }: { email: string }) => {
@@ -11,5 +11,5 @@ export const resendVerificationEmail = async ({ email }: { email: string }) => {
 };
 
 export const useResendVerificationEmail = () => {
-    return useMutation(resendVerificationEmail);
+    return useMutation({ mutationFn: resendVerificationEmail });
 };

@@ -1,4 +1,4 @@
-import type { QueryClient } from 'react-query';
+import type { QueryClient } from '@tanstack/react-query';
 
 export const invalidateQueriesMatchingAll = async (queryClient: QueryClient, ...keys: string[]) => {
     await queryClient.invalidateQueries({

@@ -85,7 +85,7 @@ export function Login() {
                         </AlertDescription>
                     </Alert>
                 )}
-                <Button type="submit" className="w-full" loading={loginMutation.isLoading}>
+                <Button type="submit" className="w-full" loading={loginMutation.isPending}>
                     <Translation>login</Translation>
                 </Button>
                 <GoogleOAuthButton />

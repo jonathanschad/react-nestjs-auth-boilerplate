@@ -1,4 +1,4 @@
-import { useMutation } from 'react-query';
+import { useMutation } from '@tanstack/react-query';
 import { client } from '@/api/client';
 
 export const passwordForgot = async ({ email }: { email: string }): Promise<{ success: boolean }> => {
@@ -7,5 +7,5 @@ export const passwordForgot = async ({ email }: { email: string }): Promise<{ su
 };
 
 export const usePasswordForgot = () => {
-    return useMutation(passwordForgot);
+    return useMutation({ mutationFn: passwordForgot });
 };

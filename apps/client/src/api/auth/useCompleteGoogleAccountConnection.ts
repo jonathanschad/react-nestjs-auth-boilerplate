@@ -1,4 +1,4 @@
-import { useMutation } from 'react-query';
+import { useMutation } from '@tanstack/react-query';
 import { client } from '@/api/client';
 
 export const completeGoogleAccountConnection = async (params: { token: string; password: string }) => {
@@ -7,5 +7,5 @@ export const completeGoogleAccountConnection = async (params: { token: string; p
 };
 
 export const useCompleteGoogleAccountConnection = () => {
-    return useMutation(completeGoogleAccountConnection);
+    return useMutation({ mutationFn: completeGoogleAccountConnection });
 };

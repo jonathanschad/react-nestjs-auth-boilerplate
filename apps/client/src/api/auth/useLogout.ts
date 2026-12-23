@@ -1,4 +1,4 @@
-import { useMutation } from 'react-query';
+import { useMutation } from '@tanstack/react-query';
 import { client } from '@/api/client';
 
 export const logout = async () => {
@@ -7,5 +7,5 @@ export const logout = async () => {
 };
 
 export const useLogout = () => {
-    return useMutation(logout);
+    return useMutation({ mutationFn: logout });
 };

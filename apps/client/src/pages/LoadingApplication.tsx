@@ -1,6 +1,6 @@
 import { Translation } from '@boilerplate/ui/i18n/Translation';
+import { useMutation } from '@tanstack/react-query';
 import { useEffect, useRef, useState } from 'react';
-import { useMutation } from 'react-query';
 import { loadApplication } from '@/api/misc/load-application';
 import { Loading } from '@/components/Loading';
 

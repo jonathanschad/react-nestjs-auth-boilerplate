@@ -1,7 +1,7 @@
 /* eslint-disable no-restricted-imports */
 
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
-import { useMutation, useQueryClient } from 'react-query';
 
 import './google-oauth-button.css';
 

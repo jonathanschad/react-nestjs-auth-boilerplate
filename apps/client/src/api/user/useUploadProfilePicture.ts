@@ -1,5 +1,5 @@
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Area } from 'react-easy-crop';
-import { useMutation, useQueryClient } from 'react-query';
 import { getUserQueryKey } from '@/api/auth/auth.queryKey';
 import { client } from '@/api/client';
 import { invalidateQueriesMatchingAny } from '@/api/invalidate-queries';
@@ -36,7 +36,7 @@ export const useUploadProfilePicture = ({ userUuid, onSuccess }: { userUuid: str
         mutationFn: uploadProfilePicture,
         onSuccess: async () => {
             onSuccess();
-            await queryClient.invalidateQueries(getUserQueryKey());
+            await queryClient.invalidateQueries({ queryKey: getUserQueryKey() });
             await invalidateQueriesMatchingAny(queryClient, userUuid, ...getLoggedInUserQueryKey());
         },
     });

@@ -1,15 +1,11 @@
-import { useQuery } from 'react-query';
-import { getDataPrivacyPolicy } from '@/api/misc/useGetPrivacyPolicy';
+import { useGetPrivacyPolicy } from '@/api/misc/useGetPrivacyPolicy';
 import LegalSVG from '@/assets/illustrations/legal.svg?react';
 import { Loading } from '@/components/Loading';
 import { MarkdownRenderer } from '@/components/MarkdownRenderer';
 import { useSetNotSignedInLayoutIllustration } from '@/layout/useSetNotSignedInLayoutIllustration';
 
 export const PrivacyPolicy = () => {
-    const { isLoading, data } = useQuery({
-        queryFn: () => getDataPrivacyPolicy(),
-        retry: false,
-    });
+    const { isLoading, data } = useGetPrivacyPolicy();
 
     return (
         <Loading isLoading={isLoading}>

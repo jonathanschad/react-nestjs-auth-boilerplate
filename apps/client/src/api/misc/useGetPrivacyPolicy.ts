@@ -1,4 +1,4 @@
-import { useQuery } from 'react-query';
+import { useQuery } from '@tanstack/react-query';
 import { client } from '@/api/client';
 import { getPrivacyPolicyQueryKey } from '@/api/misc/misc.queryKey';
 
@@ -8,5 +8,5 @@ export const getDataPrivacyPolicy = async () => {
 };
 
 export const useGetPrivacyPolicy = () => {
-    return useQuery(getPrivacyPolicyQueryKey(), getDataPrivacyPolicy);
+    return useQuery({ queryKey: getPrivacyPolicyQueryKey(), queryFn: getDataPrivacyPolicy, retry: false });
 };
