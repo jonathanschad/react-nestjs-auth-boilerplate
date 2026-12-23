@@ -15,17 +15,16 @@ allowBuilds:
   prisma: false
 
 catalog:
-  eslint: ^9.26.0
+  eslint: ^10.17.0
   typescript: ^6.0.3
   '@types/node': ^26.6.12
-  '@types/eslint': ^8
   '@types/jest': ^30.0.0
-  '@typescript-eslint/eslint-plugin': ^8.31.1
-  '@typescript-eslint/parser': ^8.31.1
-  typescript-eslint: ^8.31.1
-  eslint-plugin-react-hooks: ^5.2.0
-  eslint-plugin-react-refresh: ^0.4.20
-  globals: ^15.14.0
+  '@typescript-eslint/eslint-plugin': ^8.77.0
+  '@typescript-eslint/parser': ^8.77.0
+  typescript-eslint: ^8.77.0
+  eslint-plugin-react-hooks: ^7.1.1
+  eslint-plugin-react-refresh: ^0.5.8
+  globals: ^17.15.1
   axios: ^1.22.0
   uuid: ^14.0.3
   '@biomejs/biome': ^2.6.11
