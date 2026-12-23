@@ -1,4 +1,5 @@
 import { LoadingSpinner } from '@boilerplate/ui/components/loading-spinner';
+import { wrapReactRouterRouting } from '@sentry/react/react-router';
 import { type ReactElement, Suspense, useMemo } from 'react';
 import { BrowserRouter, Navigate, Route, Routes as RouterRoutes } from 'react-router';
 
@@ -21,6 +22,8 @@ import ConnectGoogleAccountCompletion from '@/pages/signup/google/ConnectGoogleA
 import Register from '@/pages/signup/Register';
 import { RegisterSuccess } from '@/pages/signup/RegisterSuccess';
 import { UserState, useStore } from '@/store/store';
+
+const RouterRoutesWithSentry = wrapReactRouterRouting(RouterRoutes);
 
 const routesFactory = (userState: UserState | undefined | null) => {
     const isLoggedIn = Boolean(userState);
@@ -84,7 +87,7 @@ export const Routes = () => {
                     </div>
                 }
             >
-                <RouterRoutes>{routes}</RouterRoutes>
+                <RouterRoutesWithSentry>{routes}</RouterRoutesWithSentry>
             </Suspense>
         </BrowserRouter>
     );

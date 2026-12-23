@@ -7,7 +7,6 @@ syncInjectedDepsAfterScripts:
   - build
 
 allowBuilds:
-  '@sentry-internal/node-cpu-profiler': true
   '@parcel/watcher': false
   '@prisma/engines': true
   '@sentry/node-cpu-profiler': true
