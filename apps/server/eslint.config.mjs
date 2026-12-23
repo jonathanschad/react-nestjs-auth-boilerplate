@@ -1,6 +1,6 @@
 // @ts-check
 
 import nestjsConfig from '@boilerplate/eslint-config/nestjs.config.mjs';
-import tseslint from 'typescript-eslint';
+import { defineConfig } from 'eslint/config';
 
-export default tseslint.config(...nestjsConfig);
+export default defineConfig(...nestjsConfig);

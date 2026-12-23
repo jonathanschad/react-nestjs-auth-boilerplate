@@ -19,7 +19,7 @@ import {
     tableFeatures,
     useTable,
 } from '@tanstack/react-table';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 
 const dataTableFeatures = tableFeatures({
     rowSortingFeature,
@@ -58,6 +58,11 @@ export const DataTable = <T extends RowData>({
         pageSize: pageSize,
     });
 
+    // Preferred over an effect: https://react.dev/learn/you-might-not-need-an-effect#adjusting-some-state-when-a-prop-changes
+    if (pagination.pageSize !== pageSize) {
+        setPagination({ pageIndex: 0, pageSize });
+    }
+
     const table = useTable({
         features: dataTableFeatures,
         data: data,
@@ -69,13 +74,6 @@ export const DataTable = <T extends RowData>({
             pagination,
         },
     });
-
-    useEffect(() => {
-        setPagination({
-            pageIndex: 0,
-            pageSize: pageSize,
-        });
-    }, [pageSize]);
 
     return (
         <div className="flex h-full w-full flex-col overflow-auto">

@@ -1,12 +1,12 @@
 // @ts-check
 
-import reactHooksConfig from 'eslint-plugin-react-hooks';
-import reactRefreshPlugin from 'eslint-plugin-react-refresh';
-import tseslint from 'typescript-eslint';
+import { defineConfig } from 'eslint/config';
+import reactHooks from 'eslint-plugin-react-hooks';
+import { reactRefresh } from 'eslint-plugin-react-refresh';
 import baseConfig from './base.config.mjs';
 
-export default tseslint.config(...baseConfig, reactHooksConfig.configs['recommended-latest'], {
-    plugins: { 'react-refresh': reactRefreshPlugin },
+export default defineConfig(...baseConfig, reactHooks.configs.flat['recommended-latest'], {
+    plugins: { 'react-refresh': reactRefresh.plugin },
     settings: {
         react: {
             version: 'detect',
