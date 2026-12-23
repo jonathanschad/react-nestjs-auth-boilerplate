@@ -4,12 +4,7 @@ import { type ZodError } from 'zod';
 const logger = new Logger('ErrorLogger');
 
 function isZodError(value: unknown): value is ZodError {
-    return (
-        typeof value === 'object' &&
-        value !== null &&
-        'issues' in value &&
-        Array.isArray((value as { issues: unknown }).issues)
-    );
+    return typeof value === 'object' && value !== null && 'issues' in value && Array.isArray(value.issues);
 }
 
 function formatZodIssue(issue: ZodError['issues'][number]): string {

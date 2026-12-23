@@ -3,7 +3,6 @@
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
 /* eslint-disable @typescript-eslint/no-unsafe-call */
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
-/* eslint-disable @typescript-eslint/require-await */
 
 /* @ts-expect-error - fs is not defined */
 import fs from 'node:fs';
@@ -98,7 +97,7 @@ const updateIndexFile = async (newFileName: string) => {
 const enterNewTranslation = async () => {
     rl.question('\nEnter new Translation key: ', async (key: string) => {
         const keyInFiles = doesKeyExists(key);
-        if (keyInFiles.includes(filename as unknown as string)) {
+        if (keyInFiles.includes(filename)) {
             console.error('The key you entered already exists in the selected File');
             rl.close();
         } else if (keyInFiles.length > 0) {
