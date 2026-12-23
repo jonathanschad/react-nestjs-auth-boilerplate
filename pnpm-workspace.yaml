@@ -7,7 +7,6 @@ syncInjectedDepsAfterScripts:
   - build
 
 allowBuilds:
-  '@nestjs/core': true
   '@sentry-internal/node-cpu-profiler': true
   '@parcel/watcher': false
   '@prisma/engines': true
