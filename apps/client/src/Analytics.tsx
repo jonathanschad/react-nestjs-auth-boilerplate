@@ -1,5 +1,5 @@
+import { init as initPlausible } from '@plausible-analytics/tracker';
 import * as Sentry from '@sentry/react';
-import Plausible from 'plausible-tracker';
 import { useEffect, useRef } from 'react';
 import { createRoutesFromChildren, matchRoutes, useLocation, useNavigationType } from 'react-router';
 import { config } from '@/config';
@@ -7,21 +7,17 @@ import { config } from '@/config';
 import packageJson from '../package.json';
 
 export const Analytics = () => {
-    const plausible = useRef<ReturnType<typeof Plausible> | null>(null);
+    const isPlausibleInitialized = useRef(false);
     const sentryClient = useRef<ReturnType<typeof Sentry.init> | null>(null);
     useEffect(() => {
-        if (!config.PUBLIC_URL || !config.PLAUSIBLE_HOST_URL) return;
+        if (!config.PUBLIC_URL || !config.PLAUSIBLE_HOST_URL || isPlausibleInitialized.current) return;
 
-        plausible.current = Plausible({
+        isPlausibleInitialized.current = true;
+        initPlausible({
             domain: new URL(config.PUBLIC_URL).hostname,
-            apiHost: config.PLAUSIBLE_HOST_URL ?? undefined,
-            trackLocalhost: true,
+            endpoint: `${config.PLAUSIBLE_HOST_URL}/api/event`,
+            captureOnLocalhost: true,
         });
-        const cleanUp = plausible.current.enableAutoPageviews();
-
-        return () => {
-            cleanUp();
-        };
     }, []);
 
     useEffect(() => {

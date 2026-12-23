@@ -320,6 +320,9 @@ importers:
       '@orpc/openapi-client':
         specifier: 'catalog:'
         version: 1.17.4(@opentelemetry/api@1.9.0)
+      '@plausible-analytics/tracker':
+        specifier: ^0.4.7
+        version: 0.4.7
       '@sentry/react':
         specifier: ^8.48.0
         version: 8.55.0(react@19.3.1)
@@ -362,9 +365,6 @@ importers:
       match-sorter:
         specifier: ^8.4.0
         version: 8.4.0
-      plausible-tracker:
-        specifier: ^0.3.9
-        version: 0.3.9
       react:
         specifier: catalog:react19
         version: 19.3.1
@@ -2700,6 +2700,9 @@ packages:
   '@pkgr/core@0.3.6':
     resolution: {integrity: sha512-SEeaJLb3qBNF/OaXnaR1NmmBbFYk1zC0ZH/52fATcRPLFg/p791YrcyFFy44Bo9sLaGuSuLp5Q6axbb/O+v/RA==}
     engines: {node: ^14.18.0 || >=16.0.0}
+
+  '@plausible-analytics/tracker@0.4.7':
+    resolution: {integrity: sha512-majmq1uion4uLo88Tr0eMCMfi7TY00okp3I0Vql9egFaAz6DYCW4bJaV3t5LB3BfcvW5exJpmqzROU0a1b6nAA==}
 
   '@prisma/adapter-pg@7.10.1':
     resolution: {integrity: sha512-EP9ruPYHjKP80WZlb5qVaEXKgZjJieBFjAxcBtQnDAHD6+16UN4keVmBh6L/RUpuDQT2FQRbvKNgq5d4Ix+IkQ==}
@@ -7129,11 +7132,6 @@ packages:
   pkg-types@2.3.0:
     resolution: {integrity: sha512-SIqCzDRg0s9npO5XQ3tNZioRY1uK06lA41ynBC1YmFTmnY6FjUjVt6s4LoADmwoig1qqD0oK8h1p/8mlMx8Oig==}
 
-  plausible-tracker@0.3.9:
-    resolution: {integrity: sha512-hMhneYm3GCPyQon88SZrVJx+LlqhM1kZFQbuAgXPoh/Az2YvO1B6bitT9qlhpiTdJlsT5lsr3gPmzoVjb5CDXA==}
-    engines: {node: '>=10'}
-    deprecated: Package no longer supported. Contact Support at https://www.npmjs.com/support for more info.
-
   pluralize@8.0.0:
     resolution: {integrity: sha512-Nc3IT5yHzflTfbjgqWcCPpo7DaKy4FnpB0l/zCAW0Tc7jxAiuqSxHasntB3D7887LSrA93kDJ9IXovxJYxyLCA==}
     engines: {node: '>=4'}
@@ -10394,6 +10392,8 @@ snapshots:
     optional: true
 
   '@pkgr/core@0.3.6': {}
+
+  '@plausible-analytics/tracker@0.4.7': {}
 
   '@prisma/adapter-pg@7.10.1':
     dependencies:
@@ -15026,8 +15026,6 @@ snapshots:
       confbox: 0.2.4
       exsolve: 1.0.8
       pathe: 2.0.3
-
-  plausible-tracker@0.3.9: {}
 
   pluralize@8.0.0: {}
 
