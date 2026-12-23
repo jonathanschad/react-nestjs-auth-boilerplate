@@ -3,7 +3,7 @@ import { useAppForm } from '@boilerplate/ui/form/useAppForm';
 import { Translation } from '@boilerplate/ui/i18n/Translation';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { passwordForgot } from '@/api/auth/usePasswordForgot';
 import ForgotPasswordSVG from '@/assets/illustrations/forgot-password.svg?react';
 import { passwordForgotFormOptions } from '@/forms/password-forgot-form';
@@ -19,7 +19,7 @@ export function PasswordForgot() {
         onSuccess: async () => {
             // Invalidate and refetch
             await queryClient.invalidateQueries();
-            navigate('/password-forgot/success');
+            await navigate('/password-forgot/success');
         },
     });
 

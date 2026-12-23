@@ -2,7 +2,7 @@ import { LoadingSpinner } from '@boilerplate/ui/components/loading-spinner';
 import { Translation } from '@boilerplate/ui/i18n/Translation';
 import type React from 'react';
 import { Suspense, useState } from 'react';
-import { Link, Outlet } from 'react-router-dom';
+import { Link, Outlet } from 'react-router';
 
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 import { ProjectLogo } from '@/components/ProjectLogo';
