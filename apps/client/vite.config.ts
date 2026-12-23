@@ -24,15 +24,13 @@ export default defineConfig({
             ignored: ['!**/@boilerplate/ui/**'],
         },
     },
-    esbuild: {
-        supported: {
-            'top-level-await': true, //browsers can handle top-level-await features
-        },
-        sourcemap: true,
-        keepNames: true, // Required for recharts tooltip to work in production
-    },
     build: {
         sourcemap: true,
+        rolldownOptions: {
+            output: {
+                keepNames: true, // Required for recharts tooltip to work in production
+            },
+        },
     },
     envDir: path.resolve(__dirname, '../../'),
 });

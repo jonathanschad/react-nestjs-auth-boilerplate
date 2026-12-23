@@ -46,7 +46,7 @@ catalogs:
     '@types/react': ^19.3.4
     '@types/react-dom': ^19.3.0
   frontend:
-    vite-plugin-svgr: ^4.2.0
+    vite-plugin-svgr: ^5.2.0
     clsx: ^2.1.1
     '@tanstack/react-table': ^8.20.5
     '@tanstack/react-form': ^1.12.4
