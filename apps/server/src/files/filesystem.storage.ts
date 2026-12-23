@@ -8,7 +8,7 @@ import {
     writeFileSync,
 } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { pipeline } from 'node:stream';
+import { pipeline } from 'node:stream/promises';
 import type { MultipartFile } from '@fastify/multipart';
 import { StreamableFile } from '@nestjs/common';
 
@@ -30,32 +30,12 @@ export class FileSystemService {
         file,
         contentType,
     }: FileUploadOptions<MultipartFile>): Promise<FileUploadResponse> {
-        return new Promise<FileUploadResponse>((resolve, reject) => {
-            try {
-                const filePath = join(this.appConfigService.fileStoragePath, path);
-                const fileDir = dirname(filePath);
+        const filePath = join(this.appConfigService.fileStoragePath, path);
+        mkdirSync(dirname(filePath), { recursive: true });
 
-                if (!existsSync(fileDir)) {
-                    mkdirSync(fileDir, { recursive: true });
-                }
+        await pipeline(file.file, createWriteStream(filePath));
 
-                const multipartFile = file;
-                pipeline(multipartFile.file, createWriteStream(filePath));
-
-                const fileStats = statSync(filePath);
-
-                resolve({
-                    size: fileStats.size,
-                    path,
-                    contentType,
-                });
-            } catch (error) {
-                if (!(error instanceof Error)) {
-                    throw error;
-                }
-                reject(error);
-            }
-        });
+        return { size: statSync(filePath).size, path, contentType };
     }
 
     async uploadFile({ path, file, contentType }: FileUploadOptions<Buffer>): Promise<FileUploadResponse> {
