@@ -1,4 +1,4 @@
-import { formOptions } from '@tanstack/react-form/nextjs';
+import { formOptions } from '@tanstack/react-form';
 import type { TFunction } from 'i18next';
 import { z } from 'zod';
 
