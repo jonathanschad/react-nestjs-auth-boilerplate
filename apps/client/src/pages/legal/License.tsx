@@ -1,7 +1,6 @@
 import { Button } from '@boilerplate/ui/components/button';
-import { DataTable } from '@boilerplate/ui/components/data-table';
+import { DataTable, type DataTableColumnDef } from '@boilerplate/ui/components/data-table';
 import { Translation } from '@boilerplate/ui/i18n/Translation';
-import type { ColumnDef } from '@tanstack/react-table';
 import { ArrowUpDown } from 'lucide-react';
 
 import LegalSVG from '@/assets/illustrations/legal.svg?react';
@@ -78,7 +77,7 @@ export const NotSignedInLicense = () => {
     return <License />;
 };
 
-const columns: ColumnDef<License>[] = [
+const columns: DataTableColumnDef<License>[] = [
     {
         accessorKey: 'name',
         header: ({ column }) => {

@@ -20,7 +20,7 @@
         "@orpc/openapi-client": "catalog:",
         "@sentry/react": "^8.48.0",
         "@tanstack/react-form": "catalog:frontend",
-        "@tanstack/react-table": "^8.20.5",
+        "@tanstack/react-table": "catalog:frontend",
         "axios": "catalog:",
         "class-variance-authority": "^0.7.1",
         "clsx": "catalog:frontend",
