@@ -49,7 +49,7 @@ catalogs:
     '@tanstack/react-table': ^9.3.4
     '@tanstack/react-form': ^1.33.6
     tailwind-merge: ^3.7.3
+    tw-animate-css: ^1.5.0
     react-i18next: ^18.0.4
     lucide-react: ^1.94.0
     tailwindcss: ^4.3.5
-    tw-animate-css: ^1.5.0
