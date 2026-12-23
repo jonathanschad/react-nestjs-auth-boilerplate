@@ -3,7 +3,7 @@ import { useAppForm } from '@boilerplate/ui/form/useAppForm';
 import { Translation } from '@boilerplate/ui/i18n/Translation';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { completeRegistration } from '@/api/auth/useCompleteRegistration';
 import RegisterSVG from '@/assets/illustrations/register.svg?react';
 import { type CompleteRegisterFormValues, completeRegisterFormOptions } from '@/forms/complete-register-form';
@@ -21,7 +21,7 @@ export default function CompleteRegister() {
         onSuccess: async () => {
             console.log('Registration complete');
             await queryClient.invalidateQueries();
-            navigate('/');
+            await navigate('/');
         },
     });
 

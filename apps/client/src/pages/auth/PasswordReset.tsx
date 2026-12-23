@@ -6,7 +6,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { AlertCircle } from 'lucide-react';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router';
 import { passwordChangeToken } from '@/api/auth/usePasswordChangeToken';
 import { passwordForgotTokenValidation } from '@/api/auth/usePasswordForgotTokenValidation';
 import ResetPasswordSVG from '@/assets/illustrations/reset-password.svg?react';
@@ -29,7 +29,7 @@ export function PasswordReset() {
         mutationFn: passwordChangeToken,
         onSuccess: async () => {
             await queryClient.invalidateQueries();
-            navigate('/');
+            await navigate('/');
         },
         onError: () => {
             // TODO

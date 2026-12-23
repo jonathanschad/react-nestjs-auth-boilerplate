@@ -1,6 +1,6 @@
 import { LoadingSpinner } from '@boilerplate/ui/components/loading-spinner';
 import { type ReactElement, Suspense, useMemo } from 'react';
-import { BrowserRouter, Navigate, Route, Routes as RouterRoutes } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes as RouterRoutes } from 'react-router';
 
 import { NotSignedInLayout } from '@/layout/NotSignedInLayout';
 import { SignedInLayout } from '@/layout/SignedInLayout';
