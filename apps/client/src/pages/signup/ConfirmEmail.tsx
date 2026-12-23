@@ -2,7 +2,7 @@ import { LoadingSpinner } from '@boilerplate/ui/components/loading-spinner';
 import { Translation } from '@boilerplate/ui/i18n/Translation';
 import { jwtDecode } from 'jwt-decode';
 import { useEffect, useMemo } from 'react';
-import { Link as RouterLink, useNavigate, useSearchParams } from 'react-router-dom';
+import { Link as RouterLink, useNavigate, useSearchParams } from 'react-router';
 import { useConfirmEmail } from '@/api/auth/useConfirmEmail';
 import CertificationSVG from '@/assets/illustrations/certification.svg?react';
 import { ResendEmailConfirmation } from '@/components/ResendEmailConfirmation';

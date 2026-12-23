@@ -39,7 +39,7 @@
         "react-easy-crop": "^6.2.5",
         "react-i18next": "catalog:frontend",
         "react-markdown": "^10.1.0",
-        "react-router-dom": "^6.22.3",
+        "react-router": "^8.5.5",
         "recharts": "^3.11.3",
         "sonner": "^2.0.8",
         "sort-by": "^1.2.0",
