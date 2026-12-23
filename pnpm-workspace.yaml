@@ -18,7 +18,7 @@ allowBuilds:
 
 catalog:
   eslint: ^9.26.0
-  typescript: ^5.8.3
+  typescript: ^6.0.3
   '@types/node': ^26.6.12
   '@types/eslint': ^8
   '@types/jest': ^30.0.0

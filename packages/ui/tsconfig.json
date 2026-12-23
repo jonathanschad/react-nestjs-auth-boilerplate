@@ -1,7 +1,6 @@
 {
     "extends": "@boilerplate/ts-config/react.json",
     "compilerOptions": {
-        "baseUrl": ".",
         "paths": {
             "@boilerplate/ui/*": ["./src/*"]
         }
