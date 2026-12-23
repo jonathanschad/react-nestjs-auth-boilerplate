@@ -74,7 +74,7 @@ export const ProfilePictureCropModal = ({
                     )}
                 </div>
 
-                <div className="space-y-2">
+                <div>
                     <label htmlFor="zoom" className="text-sm font-medium">
                         <Translation>settings.profilePicture.zoom</Translation>
                     </label>
@@ -85,7 +85,7 @@ export const ProfilePictureCropModal = ({
                         step={0.1}
                         value={[zoom]}
                         onValueChange={(value) => setZoom(value[0])}
-                        className="w-full"
+                        className="mt-2 w-full"
                     />
                 </div>
 
