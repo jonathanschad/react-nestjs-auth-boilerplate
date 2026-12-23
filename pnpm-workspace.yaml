@@ -48,7 +48,7 @@ catalogs:
   frontend:
     vite-plugin-svgr: ^5.2.0
     clsx: ^2.1.1
-    '@tanstack/react-table': ^8.20.5
+    '@tanstack/react-table': ^9.3.4
     '@tanstack/react-form': ^1.33.6
     tailwind-merge: ^3.7.3
     react-i18next: ^14.1.1
