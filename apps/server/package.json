@@ -34,7 +34,7 @@
         "@nestjs/jwt": "^11.0.0",
         "@nestjs/platform-fastify": "^11.0.11",
         "@orpc/nest": "catalog:",
-        "@prisma/adapter-pg": "^7.1.0",
+        "@prisma/adapter-pg": "^7.10.1",
         "@sentry/nestjs": "^9.3.0",
         "@sentry/profiling-node": "^9.3.0",
         "@usewaypoint/email-builder": "^0.0.9",
