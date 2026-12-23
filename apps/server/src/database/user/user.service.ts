@@ -124,7 +124,7 @@ export class DatabaseUserService {
         id,
         name,
     }: {
-        hashedPassword: Buffer;
+        hashedPassword: Buffer<ArrayBuffer>;
         salt: string;
         id: string;
         name: string;
@@ -147,7 +147,7 @@ export class DatabaseUserService {
         salt,
         userId,
     }: {
-        hashedPassword: Buffer;
+        hashedPassword: Buffer<ArrayBuffer>;
         salt: string;
         userId: string;
     }): Promise<void> {

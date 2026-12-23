@@ -1,11 +1,13 @@
 # Base image with pnpm installed
-FROM node:22-alpine3.20 AS base
+FROM node:26-alpine3.25 AS base
 #RUN apt-get update -y && apt-get install -y openssl
 RUN npm install -g pnpm@latest
 
 # Set environment variables for pnpm
 ENV PNPM_HOME="/pnpm"
 ENV PATH="$PNPM_HOME:$PATH"
+# The base image already contains Node, so pnpm must not download the version from devEngines as well
+ENV pnpm_config_runtime=false
 
 # Build stage
 FROM base AS build
@@ -35,7 +37,7 @@ RUN cp -R /prod/server/dist/* /sourcemaps-server
 
 
 # Production stage
-FROM node:22-alpine3.20 AS production
+FROM node:26-alpine3.25 AS production
 WORKDIR /apps
 
 # Copy server build
