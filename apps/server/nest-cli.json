@@ -4,40 +4,7 @@
     "sourceRoot": "src",
     "compilerOptions": {
         "deleteOutDir": true,
-        "assets": [
-            {
-                "include": "assets/**/*",
-                "outDir": "dist/src"
-            },
-            {
-                "include": "**/*.json",
-                "outDir": "dist/src"
-            },
-            {
-                "include": "**/*.html",
-                "outDir": "dist/src"
-            },
-            {
-                "include": "**/*.png",
-                "outDir": "dist/src"
-            },
-            {
-                "include": "**/*.jpg",
-                "outDir": "dist/src"
-            },
-            {
-                "include": "**/*.jpeg",
-                "outDir": "dist/src"
-            },
-            {
-                "include": "**/*.svg",
-                "outDir": "dist/src"
-            },
-            {
-                "include": "**/*.md",
-                "outDir": "dist/src"
-            }
-        ],
+        "assets": ["assets/**/*", "**/*.json", "**/*.html", "**/*.png", "**/*.jpg", "**/*.jpeg", "**/*.svg", "**/*.md"],
         "watchAssets": true
     }
 }
