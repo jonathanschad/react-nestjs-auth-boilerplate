@@ -32,7 +32,7 @@
     },
     "devDependencies": {
         "@biomejs/biome": "catalog:",
-        "turbo": "^2.6.3",
+        "turbo": "^2.11.17",
         "typescript": "catalog:"
     }
 }
