@@ -29,7 +29,7 @@ const typographyVariants = cva('text-foreground', {
     },
 });
 
-export type TypographyElement = keyof JSX.IntrinsicElements;
+export type TypographyElement = keyof React.JSX.IntrinsicElements;
 
 export type TypographyProps<T extends TypographyElement> = {
     element?: T;
