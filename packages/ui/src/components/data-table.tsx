@@ -95,7 +95,7 @@ export const DataTable = <T,>({ columns, data, pageSize = 10, initialSorting = [
                     </TableBody>
                 </Table>
             </div>
-            <div className="flex-shrink-0 flex-grow-0 items-center justify-end space-x-2 py-4">
+            <div className="shrink-0 grow-0 items-center justify-end space-x-2 py-4">
                 <div className="space-x-2">
                     <Button
                         variant="outline"

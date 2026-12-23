@@ -11,8 +11,6 @@
     },
     "exports": {
         "./globals.css": "./src/assets/global.css",
-        "./postcss.config": "./postcss.config.mjs",
-        "./tailwind.config": "./tailwind.config.ts",
         "./lib/*": "./src/lib/*.ts",
         "./hooks/*": ["./src/hooks/*.ts", "./src/hooks/*.tsx"],
         "./components/*": ["./src/components/*.tsx", "./src/components/*.ts"],
@@ -41,7 +39,7 @@
         "react-dom": "catalog:react19",
         "react-i18next": "catalog:frontend",
         "tailwind-merge": "catalog:frontend",
-        "tailwindcss-animate": "catalog:frontend"
+        "tw-animate-css": "catalog:frontend"
     },
     "devDependencies": {
         "@types/react": "catalog:react19",
