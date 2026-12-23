@@ -16,8 +16,8 @@
         "prisma": "^7.1.0"
     },
     "devDependencies": {
-        "@types/node": "catalog:",
         "@boilerplate/ts-config": "workspace:*",
+        "@types/node": "catalog:",
         "copyfiles": "^2.4.1",
         "tsx": "^4.23.16",
         "typescript": "catalog:"

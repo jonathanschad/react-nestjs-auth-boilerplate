@@ -1,9 +1,6 @@
 import { oc } from '@orpc/contract';
 import { z } from 'zod';
-import {
-    sanitizedUserWithSettingsSchema,
-    userUpdateablePropertiesSchema,
-} from '../../schemas';
+import { sanitizedUserWithSettingsSchema, userUpdateablePropertiesSchema } from '../../schemas';
 
 export const userContract = {
     getUser: oc.route({ method: 'GET', path: '/user' }).output(sanitizedUserWithSettingsSchema),
