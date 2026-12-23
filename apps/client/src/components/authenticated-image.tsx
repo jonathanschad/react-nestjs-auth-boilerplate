@@ -1,7 +1,8 @@
+import { useQuery } from '@tanstack/react-query';
 import type React from 'react';
 import { useEffect, useState } from 'react';
-import { useQuery } from 'react-query';
 
+import { getFileQueryKey } from '@/api/file/file.queryKey';
 import { getFile } from '@/api/file/useGetFile';
 
 type AuthenticatedImageProps = Omit<
@@ -17,9 +18,11 @@ export function AuthenticatedImage(props: AuthenticatedImageProps) {
 
     const { fileUuid, ...imageProps } = props;
 
-    const { data: imageBlob, isError } = useQuery(['file', fileUuid], () => getFile(fileUuid), {
+    const { data: imageBlob, isError } = useQuery({
+        queryKey: getFileQueryKey(fileUuid),
+        queryFn: () => getFile(fileUuid),
         // Optional: Cache the image for future requests
-        cacheTime: 120, // Set cache time if needed
+        gcTime: 120, // Set cache time if needed
         staleTime: Infinity, // Set stale time if needed
         retry: false,
     });

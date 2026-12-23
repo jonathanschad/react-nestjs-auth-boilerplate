@@ -2,10 +2,10 @@ import { Alert, AlertDescription } from '@boilerplate/ui/components/alert';
 import { Button } from '@boilerplate/ui/components/button';
 import { useAppForm } from '@boilerplate/ui/form/useAppForm';
 import { Translation } from '@boilerplate/ui/i18n/Translation';
+import { useMutation } from '@tanstack/react-query';
 import { Send } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useMutation } from 'react-query';
 import { resendVerificationEmail } from '@/api/auth/useResendVerificationEmail';
 import {
     type ResendEmailConfirmationFormValues,
