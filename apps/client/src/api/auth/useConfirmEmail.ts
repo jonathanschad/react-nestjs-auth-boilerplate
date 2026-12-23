@@ -1,4 +1,4 @@
-import { useQuery } from 'react-query';
+import { useQuery } from '@tanstack/react-query';
 import { getAuthQueryKey } from '@/api/auth/auth.queryKey';
 import { client } from '@/api/client';
 
@@ -9,7 +9,10 @@ export const confirmEmail = async ({ token }: { token?: string | null }) => {
 };
 
 export const useConfirmEmail = (token?: string | null) => {
-    return useQuery([...getAuthQueryKey(), 'confirm-email', token], () => confirmEmail({ token }), {
+    return useQuery({
+        queryKey: [...getAuthQueryKey(), 'confirm-email', token],
+        queryFn: () => confirmEmail({ token }),
         enabled: !!token,
+        retry: false,
     });
 };

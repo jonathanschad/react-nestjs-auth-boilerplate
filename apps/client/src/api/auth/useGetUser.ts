@@ -1,5 +1,6 @@
+import { useQuery } from '@tanstack/react-query';
+import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useQuery } from 'react-query';
 import { getUserQueryKey } from '@/api/auth/auth.queryKey';
 import { client } from '@/api/client';
 
@@ -15,11 +16,14 @@ export const getUser = async () => {
 
 export const useGetUser = () => {
     const { i18n } = useTranslation();
-    return useQuery(getUserQueryKey(), getUser, {
-        onSuccess: (data) => {
-            if (data?.settings.language) {
-                void i18n.changeLanguage(data.settings.language);
-            }
-        },
-    });
+    const userQuery = useQuery({ queryKey: getUserQueryKey(), queryFn: getUser });
+    const userLanguage = userQuery.data?.settings.language;
+
+    useEffect(() => {
+        if (userLanguage) {
+            void i18n.changeLanguage(userLanguage);
+        }
+    }, [i18n, userLanguage]);
+
+    return userQuery;
 };

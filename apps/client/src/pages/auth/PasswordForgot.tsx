@@ -1,8 +1,8 @@
 import { Button } from '@boilerplate/ui/components/button';
 import { useAppForm } from '@boilerplate/ui/form/useAppForm';
 import { Translation } from '@boilerplate/ui/i18n/Translation';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
-import { useMutation, useQueryClient } from 'react-query';
 import { useNavigate } from 'react-router-dom';
 import { passwordForgot } from '@/api/auth/usePasswordForgot';
 import ForgotPasswordSVG from '@/assets/illustrations/forgot-password.svg?react';

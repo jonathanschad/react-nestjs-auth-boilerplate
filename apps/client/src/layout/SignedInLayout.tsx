@@ -10,11 +10,11 @@ import {
 import { LoadingSpinner } from '@boilerplate/ui/components/loading-spinner';
 import { Sheet, SheetContent, SheetTrigger } from '@boilerplate/ui/components/sheet';
 import { Translation } from '@boilerplate/ui/i18n/Translation';
+import { useMutation } from '@tanstack/react-query';
 import clsx from 'clsx';
 import { Hexagon, Menu } from 'lucide-react';
 import * as React from 'react';
 import { Suspense } from 'react';
-import { useMutation } from 'react-query';
 import { Link, Outlet } from 'react-router-dom';
 import { logout } from '@/api/auth/useLogout';
 import { ProfilePicture } from '@/components/ProfilePicture';

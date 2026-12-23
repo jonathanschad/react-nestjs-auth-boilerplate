@@ -93,7 +93,7 @@ export const ProfilePictureUpload = ({ userUuid }: ProfilePictureUploadProps) =>
                 onClose={resetState}
                 imageSrc={imageSrc}
                 onUpload={handleUpload}
-                isUploading={uploadMutation.isLoading}
+                isUploading={uploadMutation.isPending}
             />
         </>
     );

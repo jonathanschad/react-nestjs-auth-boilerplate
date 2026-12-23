@@ -1,10 +1,9 @@
 import { LoadingSpinner } from '@boilerplate/ui/components/loading-spinner';
 import { Translation } from '@boilerplate/ui/i18n/Translation';
 import { jwtDecode } from 'jwt-decode';
-import { useMemo } from 'react';
-import { useQuery } from 'react-query';
+import { useEffect, useMemo } from 'react';
 import { Link as RouterLink, useNavigate, useSearchParams } from 'react-router-dom';
-import { confirmEmail } from '@/api/auth/useConfirmEmail';
+import { useConfirmEmail } from '@/api/auth/useConfirmEmail';
 import CertificationSVG from '@/assets/illustrations/certification.svg?react';
 import { ResendEmailConfirmation } from '@/components/ResendEmailConfirmation';
 import { useSetNotSignedInLayoutIllustration } from '@/layout/useSetNotSignedInLayoutIllustration';
@@ -26,14 +25,11 @@ export const ConfirmEmail = () => {
 
     const navigate = useNavigate();
 
-    const { isLoading } = useQuery({
-        queryFn: () => confirmEmail({ token }),
-        onSuccess: (success) => {
-            if (success) navigate('/');
-        },
-        enabled: Boolean(email),
-        retry: false,
-    });
+    const { data: isEmailConfirmed, isLoading } = useConfirmEmail(email ? token : null);
+
+    useEffect(() => {
+        if (isEmailConfirmed) void navigate('/');
+    }, [isEmailConfirmed, navigate]);
 
     useSetNotSignedInLayoutIllustration(ConfirmEmailIllustration);
     return (
