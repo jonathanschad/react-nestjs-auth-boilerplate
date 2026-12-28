@@ -8,7 +8,7 @@ export interface CheckboxInputProps extends CheckboxProps {
     label?: React.ReactNode;
 }
 
-const CheckboxInput = React.forwardRef<React.ElementRef<typeof CheckboxPrimitive.Root>, CheckboxInputProps>(
+const CheckboxInput = React.forwardRef<React.ComponentRef<typeof CheckboxPrimitive.Root>, CheckboxInputProps>(
     ({ error, errorMessage, label, id, ...props }, ref) => (
         <>
             <div className="flex items-center space-x-2">

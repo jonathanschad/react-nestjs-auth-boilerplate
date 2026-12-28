@@ -13,7 +13,7 @@ export interface CheckboxProps
         };
     }) => void;
 }
-const Checkbox = React.forwardRef<React.ElementRef<typeof CheckboxPrimitive.Root>, CheckboxProps>(
+const Checkbox = React.forwardRef<React.ComponentRef<typeof CheckboxPrimitive.Root>, CheckboxProps>(
     ({ className, name, onCheckedChange, ...props }, ref) => (
         <CheckboxPrimitive.Root
             ref={ref}
