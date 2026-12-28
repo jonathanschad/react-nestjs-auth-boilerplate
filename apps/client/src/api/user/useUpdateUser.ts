@@ -1,5 +1,5 @@
 import type { UserUpdateablePropertiesDTO } from '@boilerplate/types';
-import { useMutation, useQueryClient } from 'react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { getUserQueryKey } from '@/api/auth/auth.queryKey';
 import { client } from '@/api/client';
 import { invalidateQueriesMatchingAny } from '@/api/invalidate-queries';
@@ -16,7 +16,7 @@ export const useUpdateUser = (userUuid: string) => {
     return useMutation({
         mutationFn: updateUser,
         onSuccess: async () => {
-            await queryClient.invalidateQueries(getUserQueryKey());
+            await queryClient.invalidateQueries({ queryKey: getUserQueryKey() });
             await invalidateQueriesMatchingAny(queryClient, userUuid, ...getLoggedInUserQueryKey());
         },
     });

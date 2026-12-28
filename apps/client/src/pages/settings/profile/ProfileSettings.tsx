@@ -108,7 +108,7 @@ export const ProfileSettings = () => {
                 </CardContent>
 
                 <CardFooter className="border-t px-6 py-4">
-                    <Button type="submit" disabled={updateUserMutation.isLoading}>
+                    <Button type="submit" disabled={updateUserMutation.isPending}>
                         {showSavedMessage ? <Translation>saved</Translation> : <Translation>save</Translation>}
                     </Button>
                     {updateUserMutation.isError && (

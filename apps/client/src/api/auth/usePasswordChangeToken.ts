@@ -1,4 +1,4 @@
-import { useMutation } from 'react-query';
+import { useMutation } from '@tanstack/react-query';
 import { client } from '@/api/client';
 
 export type PasswordChangeTokenDto = {
@@ -12,5 +12,5 @@ export const passwordChangeToken = async (payload: PasswordChangeTokenDto) => {
 };
 
 export const usePasswordChangeToken = () => {
-    return useMutation(passwordChangeToken);
+    return useMutation({ mutationFn: passwordChangeToken });
 };

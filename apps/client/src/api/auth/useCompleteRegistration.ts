@@ -1,4 +1,4 @@
-import { useMutation } from 'react-query';
+import { useMutation } from '@tanstack/react-query';
 import { client } from '@/api/client';
 import type { CompleteRegisterFormValues } from '@/forms/complete-register-form';
 
@@ -8,5 +8,5 @@ export const completeRegistration = async (completeRegisterDTO: CompleteRegister
 };
 
 export const useCompleteRegistration = () => {
-    return useMutation(completeRegistration);
+    return useMutation({ mutationFn: completeRegistration });
 };
