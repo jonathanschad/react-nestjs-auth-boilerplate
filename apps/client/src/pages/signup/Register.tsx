@@ -3,7 +3,7 @@ import { useAppForm } from '@boilerplate/ui/form/useAppForm';
 import { Translation } from '@boilerplate/ui/i18n/Translation';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
-import { Link as RouterLink, useNavigate } from 'react-router-dom';
+import { Link as RouterLink, useNavigate } from 'react-router';
 import { register } from '@/api/auth/useRegister';
 import RegisterSVG from '@/assets/illustrations/register.svg?react';
 import { GoogleOAuthButton } from '@/components/google-oauth-button/GoogleOAuthButton';
@@ -19,7 +19,7 @@ export default function Register() {
         mutationFn: register,
         onSuccess: async () => {
             await queryClient.invalidateQueries();
-            navigate('/register/success');
+            await navigate('/register/success');
         },
     });
 

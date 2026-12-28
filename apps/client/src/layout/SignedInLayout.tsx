@@ -15,7 +15,7 @@ import clsx from 'clsx';
 import { Hexagon, Menu } from 'lucide-react';
 import * as React from 'react';
 import { Suspense } from 'react';
-import { Link, Outlet } from 'react-router-dom';
+import { Link, Outlet } from 'react-router';
 import { logout } from '@/api/auth/useLogout';
 import { ProfilePicture } from '@/components/ProfilePicture';
 import { ProjectLogo } from '@/components/ProjectLogo';

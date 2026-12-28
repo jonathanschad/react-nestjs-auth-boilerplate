@@ -7,7 +7,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { jwtDecode } from 'jwt-decode';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Navigate, useNavigate, useSearchParams } from 'react-router-dom';
+import { Navigate, useNavigate, useSearchParams } from 'react-router';
 import { completeGoogleAccountConnection } from '@/api/auth/useCompleteGoogleAccountConnection';
 import RegisterSVG from '@/assets/illustrations/register.svg?react';
 import {
@@ -35,7 +35,7 @@ export default function ConnectGoogleAccountCompletion() {
         mutationFn: completeGoogleAccountConnection,
         onSuccess: async () => {
             await queryClient.invalidateQueries();
-            navigate('/');
+            await navigate('/');
         },
     });
 

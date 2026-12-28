@@ -1,6 +1,6 @@
 import { Button } from '@boilerplate/ui/components/button';
 import { Translation } from '@boilerplate/ui/i18n/Translation';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 
 import ForgotPasswordSVG from '@/assets/illustrations/forgot-password.svg?react';
 import { useSetNotSignedInLayoutIllustration } from '@/layout/useSetNotSignedInLayoutIllustration';
