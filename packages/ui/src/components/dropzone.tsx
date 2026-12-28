@@ -7,7 +7,7 @@ import type { DropzoneOptions } from 'react-dropzone';
 import { useDropzone } from 'react-dropzone';
 
 const dropzoneVariants = cva(
-    'relative cursor-pointer rounded-lg border-2 border-dashed transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
+    'relative cursor-pointer rounded-lg border-2 border-dashed transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
     {
         variants: {
             size: {

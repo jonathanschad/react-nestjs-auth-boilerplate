@@ -62,10 +62,10 @@ const combinedLicenses: License[] = Object.entries({
 export const License = () => {
     return (
         <div className="mx-4 flex h-full w-full flex-col justify-center">
-            <Translation className="mb-8 flex-shrink-0 flex-grow-0" as={'h1'}>
+            <Translation className="mb-8 shrink-0 grow-0" as={'h1'}>
                 licenses
             </Translation>
-            <div className="w-full flex-shrink overflow-scroll">
+            <div className="w-full shrink overflow-scroll">
                 <DataTable data={combinedLicenses} columns={columns} />
             </div>
         </div>
