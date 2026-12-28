@@ -94,7 +94,7 @@ export class SignupService {
 
     public async verifyEmailToken(token: string): Promise<User> {
         const decoded = await this.jwtService.verifyToken<{ secret: string }>(token);
-        const secret = (decoded as { secret: string }).secret;
+        const secret = decoded.secret;
         if (!secret) {
             throw new HTTPError({ statusCode: HttpStatusCode.BAD_REQUEST, message: 'Invalid token' });
         }
