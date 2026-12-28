@@ -88,8 +88,8 @@ export class AuthService {
         return { success: true, accessToken };
     }
 
-    public async hashPassword(password: string, salt: string): Promise<Buffer> {
-        return new Promise<Buffer>((res, rej) =>
+    public async hashPassword(password: string, salt: string): Promise<Buffer<ArrayBuffer>> {
+        return new Promise<Buffer<ArrayBuffer>>((res, rej) =>
             crypto.pbkdf2(password, salt, 310000, 32, 'sha256', (err, hashedPassword) => {
                 if (err) {
                     rej(err);

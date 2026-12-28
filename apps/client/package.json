@@ -54,7 +54,7 @@
         "@boilerplate/ts-config": "workspace:*",
         "@boilerplate/ui": "workspace:*",
         "@tanstack/eslint-plugin-query": "^5.74.7",
-        "@types/node": "^20.14.12",
+        "@types/node": "catalog:",
         "@types/react": "catalog:react18",
         "@types/react-avatar-editor": "^13.0.4",
         "@types/react-dom": "catalog:react18",
