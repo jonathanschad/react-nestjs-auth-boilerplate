@@ -4,39 +4,65 @@ import { Translation } from '@boilerplate/ui/i18n/Translation';
 import { cn } from '@boilerplate/ui/lib/utils';
 import {
     type ColumnDef,
+    createPaginatedRowModel,
+    createSortedRowModel,
     flexRender,
-    getCoreRowModel,
-    getFilteredRowModel,
-    getPaginationRowModel,
-    getSortedRowModel,
     type PaginationState,
+    type RowData,
+    rowPaginationFeature,
+    rowSortingFeature,
     type SortingState,
-    useReactTable,
+    sortFn_alphanumeric,
+    sortFn_basic,
+    sortFn_datetime,
+    sortFn_text,
+    tableFeatures,
+    useTable,
 } from '@tanstack/react-table';
 import { useEffect, useState } from 'react';
 
-interface DataTableProps<T> {
+const dataTableFeatures = tableFeatures({
+    rowSortingFeature,
+    rowPaginationFeature,
+    sortedRowModel: createSortedRowModel(),
+    paginatedRowModel: createPaginatedRowModel(),
+    // The table picks one of these automatically, depending on the values of the column
+    sortFns: {
+        alphanumeric: sortFn_alphanumeric,
+        basic: sortFn_basic,
+        datetime: sortFn_datetime,
+        text: sortFn_text,
+    },
+});
+
+export type DataTableColumnDef<T extends RowData> = ColumnDef<typeof dataTableFeatures, T>;
+
+interface DataTableProps<T extends RowData> {
     data: T[];
-    columns: ColumnDef<T>[];
+    columns: DataTableColumnDef<T>[];
     pageSize?: number;
     initialSorting?: SortingState;
     onRowClick?: (row: T) => void;
 }
 
-export const DataTable = <T,>({ columns, data, pageSize = 10, initialSorting = [], onRowClick }: DataTableProps<T>) => {
+export const DataTable = <T extends RowData>({
+    columns,
+    data,
+    pageSize = 10,
+    initialSorting = [],
+    onRowClick,
+}: DataTableProps<T>) => {
     const [sorting, setSorting] = useState<SortingState>(initialSorting);
     const [pagination, setPagination] = useState<PaginationState>({
         pageIndex: 0,
         pageSize: pageSize,
     });
-    const table = useReactTable({
+
+    const table = useTable({
+        features: dataTableFeatures,
         data: data,
         columns: columns,
         onSortingChange: setSorting,
-        getCoreRowModel: getCoreRowModel(),
-        getPaginationRowModel: getPaginationRowModel(),
-        getSortedRowModel: getSortedRowModel(),
-        getFilteredRowModel: getFilteredRowModel(),
         onPaginationChange: setPagination,
         state: {
             sorting,
@@ -78,7 +104,7 @@ export const DataTable = <T,>({ columns, data, pageSize = 10, initialSorting = [
                                     onClick={() => onRowClick?.(row.original)}
                                     className={cn({ 'cursor-pointer': Boolean(onRowClick) })}
                                 >
-                                    {row.getVisibleCells().map((cell) => (
+                                    {row.getAllCells().map((cell) => (
                                         <TableCell key={cell.id}>
                                             {flexRender(cell.column.columnDef.cell, cell.getContext())}
                                         </TableCell>
