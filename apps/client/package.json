@@ -10,7 +10,7 @@
         "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
         "lint:fix": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0 --fix",
         "preview": "vite preview",
-        "generate-license-attribution": "license-checker-rseidelsohn --relativeLicensePath --relativeModulePath --json  --out src/assets/licenses.json",
+        "generate-license-attribution": "license-checker-rseidelsohn --depth 0 --relativeLicensePath --relativeModulePath --json  --out src/assets/licenses.json",
         "tsc": "tsc --noEmit"
     },
     "dependencies": {
@@ -65,7 +65,7 @@
         "eslint": "catalog:",
         "eslint-plugin-react-hooks": "catalog:",
         "eslint-plugin-react-refresh": "catalog:",
-        "license-checker-rseidelsohn": "^4.4.2",
+        "license-checker-rseidelsohn": "^5.0.1",
         "tailwindcss": "catalog:frontend",
         "typescript": "catalog:",
         "typescript-eslint": "catalog:",
