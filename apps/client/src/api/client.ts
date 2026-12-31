@@ -10,38 +10,46 @@ import { useStore } from '@/store/store';
 
 export const BASE_URL = new URL('/api', config.BACKEND_URL).href;
 
-let isRefreshingAccessTokenPromise: Promise<Response> | null = null;
+export const SERVER_UNREACHABLE_TIMEOUT_MS = 10_000;
 
-export const renewAccessToken = async (): Promise<{ accessToken: string }> => {
-    try {
-        if (!isRefreshingAccessTokenPromise) {
-            const accessToken = useStore.getState().accessToken;
-            isRefreshingAccessTokenPromise = fetch(`${BASE_URL}/auth/refresh-token`, {
-                method: 'GET',
-                credentials: 'include',
-                headers: {
-                    ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
-                },
-            });
-        }
+/** The server rejected the session. An unreachable server says nothing about the session and causes other errors. */
+export class SessionRejectedError extends Error {}
 
-        const result = await isRefreshingAccessTokenPromise;
+const requestNewAccessTokenAndUpdateStore = async (): Promise<{ accessToken: string }> => {
+    const { accessToken, setAccessToken } = useStore.getState();
 
-        if (!result.ok) {
-            throw new Error(`Refresh token request failed with status ${result.status}`);
-        }
+    const response = await fetch(`${BASE_URL}/auth/refresh-token`, {
+        method: 'GET',
+        credentials: 'include',
+        headers: {
+            ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
+        },
+        signal: AbortSignal.timeout(SERVER_UNREACHABLE_TIMEOUT_MS),
+    });
 
-        const data = z.object({ accessToken: z.string() }).parse(await result.json());
-
-        useStore.getState().setAccessToken(data.accessToken);
-        return data;
-    } catch (error) {
-        useStore.getState().setAccessToken(null);
-
-        throw error;
-    } finally {
-        isRefreshingAccessTokenPromise = null;
+    if (response.status === 401) {
+        setAccessToken(null);
+        throw new SessionRejectedError('The refresh token is missing or invalid');
     }
+    if (!response.ok) {
+        throw new Error(`Refresh token request failed with status ${response.status}`);
+    }
+
+    const data = z.object({ accessToken: z.string() }).parse(await response.json());
+
+    setAccessToken(data.accessToken);
+    return data;
+};
+
+let ongoingAccessTokenRenewal: Promise<{ accessToken: string }> | null = null;
+
+/** Parallel callers share one request, because every refresh token can only be used once. */
+export const renewAccessToken = (): Promise<{ accessToken: string }> => {
+    ongoingAccessTokenRenewal ??= requestNewAccessTokenAndUpdateStore().finally(() => {
+        ongoingAccessTokenRenewal = null;
+    });
+
+    return ongoingAccessTokenRenewal;
 };
 
 const link = new OpenAPILink(api, {
@@ -61,6 +69,8 @@ const link = new OpenAPILink(api, {
         return headers;
     },
     fetch: async (request, init) => {
+        // The body of a request can only be sent once
+        const retryRequest = request.clone();
         const response = await globalThis.fetch(request, {
             ...init,
             credentials: 'include',
@@ -69,15 +79,17 @@ const link = new OpenAPILink(api, {
             // Check if this is not a refresh token request
             if (!request.url.includes('refresh-token')) {
                 try {
-                    await renewAccessToken();
-                    // Retry the request by not calling next
-                    return globalThis.fetch(request, {
-                        ...init,
-                        credentials: 'include',
-                    });
+                    const { accessToken } = await renewAccessToken();
+                    retryRequest.headers.set('Authorization', `Bearer ${accessToken}`);
                 } catch (refreshError) {
                     console.error('Failed to refresh token:', refreshError);
+                    return response;
                 }
+
+                return globalThis.fetch(retryRequest, {
+                    ...init,
+                    credentials: 'include',
+                });
             }
         }
 
