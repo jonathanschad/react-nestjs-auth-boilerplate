@@ -2,7 +2,7 @@ import { LoadingSpinner } from '@boilerplate/ui/components/loading-spinner';
 import { Translation } from '@boilerplate/ui/i18n/Translation';
 import type React from 'react';
 import { Suspense, useState } from 'react';
-import { Link, Outlet } from 'react-router-dom';
+import { Link, Outlet } from 'react-router';
 
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 import { ProjectLogo } from '@/components/ProjectLogo';
@@ -13,7 +13,7 @@ export const NotSignedInLayout = () => {
         <>
             <div className="h-full w-full lg:grid lg:min-h-[600px] lg:grid-cols-2 lg:overflow-auto xl:min-h-[800px]">
                 <div className="flex h-full w-full flex-col overflow-y-auto">
-                    <header className="flex h-16 flex-shrink-0 items-center gap-4 bg-background px-4 md:px-6">
+                    <header className="flex h-16 shrink-0 items-center gap-4 bg-background px-4 md:px-6">
                         <nav className="hidden flex-col gap-6 text-lg font-medium md:flex md:flex-row md:items-center md:gap-5 md:text-sm lg:gap-6">
                             <ProjectLogo />
                         </nav>

@@ -15,9 +15,7 @@ export const Translation = <T extends TypographyElement, U extends Record<string
 }: TranslationProps<T, U>) => {
     const { t } = useTranslation(namespace ?? 'common');
 
-    return props.as || props.element ? (
-        <Typography {...props}>{t(children, translationParams)}</Typography>
-    ) : (
-        t(children, translationParams)
-    );
+    const translation = t(children, { ...translationParams });
+
+    return props.as || props.element ? <Typography {...props}>{translation}</Typography> : translation;
 };

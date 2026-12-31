@@ -1,11 +1,12 @@
 import path from 'node:path';
+import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 import svgr from 'vite-plugin-svgr';
 
 // https://vitejs.dev/config/
 export default defineConfig({
-    plugins: [react(), svgr()],
+    plugins: [react(), tailwindcss(), svgr()],
     resolve: {
         alias: {
             '@': path.resolve(__dirname, './src'), // Adjust './src' as needed
@@ -24,15 +25,13 @@ export default defineConfig({
             ignored: ['!**/@boilerplate/ui/**'],
         },
     },
-    esbuild: {
-        supported: {
-            'top-level-await': true, //browsers can handle top-level-await features
-        },
-        sourcemap: true,
-        keepNames: true, // Required for recharts tooltip to work in production
-    },
     build: {
         sourcemap: true,
+        rolldownOptions: {
+            output: {
+                keepNames: true, // Required for recharts tooltip to work in production
+            },
+        },
     },
     envDir: path.resolve(__dirname, '../../'),
 });

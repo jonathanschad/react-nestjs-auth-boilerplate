@@ -3,19 +3,17 @@ import { Button } from '@boilerplate/ui/components/button';
 import { useAppForm } from '@boilerplate/ui/form/useAppForm';
 import { Translation } from '@boilerplate/ui/i18n/Translation';
 import { useTranslation } from 'react-i18next';
-import { Outlet, Link as RouterLink } from 'react-router-dom';
-
+import { Outlet, Link as RouterLink } from 'react-router';
+import { useLogin } from '@/api/auth/useLogin';
 import LoginSVG from '@/assets/illustrations/login.svg?react';
 import { GoogleOAuthButton } from '@/components/google-oauth-button/GoogleOAuthButton';
 import { loginFormOptions } from '@/forms/login-form';
 import { useSetNotSignedInLayoutIllustration } from '@/layout/useSetNotSignedInLayoutIllustration';
-import { useLogin } from '@/api/auth/useLogin';
 
 const LoginIllustration = <LoginSVG className="m-8 w-full max-w-full" />;
 
 export function Login() {
-
-    const loginMutation = useLogin()
+    const loginMutation = useLogin();
 
     const { t } = useTranslation('common');
 
@@ -87,10 +85,10 @@ export function Login() {
                         </AlertDescription>
                     </Alert>
                 )}
-                <Button type="submit" className="w-full" loading={loginMutation.isLoading}>
+                <Button type="submit" className="w-full" loading={loginMutation.isPending}>
                     <Translation>login</Translation>
                 </Button>
-            <GoogleOAuthButton />
+                <GoogleOAuthButton />
             </form>
             <div className="mt-4 text-center text-sm">
                 <Translation>noAccount</Translation>{' '}

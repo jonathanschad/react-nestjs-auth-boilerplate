@@ -1,6 +1,7 @@
 import { LoadingSpinner } from '@boilerplate/ui/components/loading-spinner';
+import { wrapReactRouterRouting } from '@sentry/react/react-router';
 import { type ReactElement, Suspense, useMemo } from 'react';
-import { BrowserRouter, Navigate, Route, Routes as RouterRoutes } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes as RouterRoutes } from 'react-router';
 
 import { NotSignedInLayout } from '@/layout/NotSignedInLayout';
 import { SignedInLayout } from '@/layout/SignedInLayout';
@@ -8,9 +9,11 @@ import { Login } from '@/pages/auth/Login';
 import { PasswordForgot } from '@/pages/auth/PasswordForgot';
 import { PasswordForgotSuccess } from '@/pages/auth/PasswordForgotSuccess';
 import { PasswordReset } from '@/pages/auth/PasswordReset';
+import { Home } from '@/pages/Home';
 import { Imprint, NotSignedInImprint } from '@/pages/legal/Imprint';
 import { License, NotSignedInLicense } from '@/pages/legal/License';
 import { NotSignedInPrivacyPolicy, PrivacyPolicy } from '@/pages/legal/PrivacyPolicy';
+import { LanguageSettings } from '@/pages/settings/language/LanguageSettings';
 import { ProfileSettings } from '@/pages/settings/profile/ProfileSettings';
 import { Settings } from '@/pages/settings/Settings';
 import CompleteRegister from '@/pages/signup/CompleteRegister';
@@ -19,8 +22,8 @@ import ConnectGoogleAccountCompletion from '@/pages/signup/google/ConnectGoogleA
 import Register from '@/pages/signup/Register';
 import { RegisterSuccess } from '@/pages/signup/RegisterSuccess';
 import { UserState, useStore } from '@/store/store';
-import { Home } from '@/pages/Home';
-import { LanguageSettings } from '@/pages/settings/language/LanguageSettings';
+
+const RouterRoutesWithSentry = wrapReactRouterRouting(RouterRoutes);
 
 const routesFactory = (userState: UserState | undefined | null) => {
     const isLoggedIn = Boolean(userState);
@@ -84,7 +87,7 @@ export const Routes = () => {
                     </div>
                 }
             >
-                <RouterRoutes>{routes}</RouterRoutes>
+                <RouterRoutesWithSentry>{routes}</RouterRoutesWithSentry>
             </Suspense>
         </BrowserRouter>
     );

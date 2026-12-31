@@ -2,11 +2,11 @@ import { Alert, AlertDescription } from '@boilerplate/ui/components/alert';
 import { Button } from '@boilerplate/ui/components/button';
 import { useAppForm } from '@boilerplate/ui/form/useAppForm';
 import { Translation } from '@boilerplate/ui/i18n/Translation';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { AlertCircle } from 'lucide-react';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useMutation, useQuery, useQueryClient } from 'react-query';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router';
 import { passwordChangeToken } from '@/api/auth/usePasswordChangeToken';
 import { passwordForgotTokenValidation } from '@/api/auth/usePasswordForgotTokenValidation';
 import ResetPasswordSVG from '@/assets/illustrations/reset-password.svg?react';
@@ -29,7 +29,7 @@ export function PasswordReset() {
         mutationFn: passwordChangeToken,
         onSuccess: async () => {
             await queryClient.invalidateQueries();
-            navigate('/');
+            await navigate('/');
         },
         onError: () => {
             // TODO

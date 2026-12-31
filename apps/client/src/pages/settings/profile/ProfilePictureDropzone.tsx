@@ -28,11 +28,11 @@ export const ProfilePictureDropzone = ({ onFileSelect }: ProfilePictureDropzoneP
             icon={Camera}
             activeIcon={ImagePlus}
             title={
-                <div className="space-y-1">
+                <div>
                     <Translation as="p" className="text-base font-medium">
                         settings.profilePicture.dragDrop
                     </Translation>
-                    <Translation as="p" className="text-sm text-muted-foreground">
+                    <Translation as="p" className="text-sm text-muted-foreground not-first:mt-1">
                         settings.profilePicture.orClick
                     </Translation>
                 </div>

@@ -3,11 +3,11 @@ import { Input } from '@boilerplate/ui/components/input';
 import { Label } from '@boilerplate/ui/components/label';
 import { useAppForm } from '@boilerplate/ui/form/useAppForm';
 import { Translation } from '@boilerplate/ui/i18n/Translation';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { jwtDecode } from 'jwt-decode';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useMutation, useQueryClient } from 'react-query';
-import { Navigate, useNavigate, useSearchParams } from 'react-router-dom';
+import { Navigate, useNavigate, useSearchParams } from 'react-router';
 import { completeGoogleAccountConnection } from '@/api/auth/useCompleteGoogleAccountConnection';
 import RegisterSVG from '@/assets/illustrations/register.svg?react';
 import {
@@ -35,7 +35,7 @@ export default function ConnectGoogleAccountCompletion() {
         mutationFn: completeGoogleAccountConnection,
         onSuccess: async () => {
             await queryClient.invalidateQueries();
-            navigate('/');
+            await navigate('/');
         },
     });
 

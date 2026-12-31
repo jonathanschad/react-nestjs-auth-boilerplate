@@ -6,13 +6,12 @@
     "publishConfig": {
         "access": "public"
     },
-    "files": [
-        "eslint.config.mjs"
-    ],
+    "files": ["eslint.config.mjs"],
     "devDependencies": {
-        "@eslint/js": "^9.26.0",
-        "@typescript-eslint/parser": "catalog:",
+        "@eslint/js": "^10.0.1",
         "@typescript-eslint/eslint-plugin": "catalog:",
+        "@typescript-eslint/parser": "catalog:",
+        "eslint": "catalog:",
         "eslint-plugin-react-hooks": "catalog:",
         "eslint-plugin-react-refresh": "catalog:",
         "globals": "catalog:",

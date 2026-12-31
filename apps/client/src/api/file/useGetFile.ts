@@ -1,4 +1,4 @@
-import { useQuery } from 'react-query';
+import { useQuery } from '@tanstack/react-query';
 import { client } from '@/api/client';
 import { getFileQueryKey } from '@/api/file/file.queryKey';
 
@@ -15,7 +15,9 @@ export const getFile = async (fileUuid?: string | null): Promise<Blob | null> =>
 };
 
 export const useGetFile = (fileUuid?: string | null) => {
-    return useQuery(getFileQueryKey(fileUuid), () => getFile(fileUuid), {
+    return useQuery({
+        queryKey: getFileQueryKey(fileUuid),
+        queryFn: () => getFile(fileUuid),
         enabled: !!fileUuid,
     });
 };

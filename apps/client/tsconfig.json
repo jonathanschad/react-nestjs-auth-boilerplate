@@ -1,15 +1,13 @@
 {
     "extends": "@boilerplate/ts-config/react.json",
     "compilerOptions": {
-        "outDir": "./dist",
-        "baseUrl": ".",
         "paths": {
-            "@/*": ["src/*"],
+            "@/*": ["./src/*"],
             "@boilerplate/ui/*": ["../../packages/ui/src/*"],
             "@boilerplate/types": ["../../packages/types/src/*"]
         }
     },
-    "include": ["src/**/*", "postcss.config.mjs", "tailwind.config.ts"],
+    "include": ["src/**/*"],
     "references": [
         {
             "path": "./tsconfig.node.json"

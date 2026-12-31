@@ -4,52 +4,76 @@ import { Translation } from '@boilerplate/ui/i18n/Translation';
 import { cn } from '@boilerplate/ui/lib/utils';
 import {
     type ColumnDef,
+    createPaginatedRowModel,
+    createSortedRowModel,
     flexRender,
-    getCoreRowModel,
-    getFilteredRowModel,
-    getPaginationRowModel,
-    getSortedRowModel,
     type PaginationState,
+    type RowData,
+    rowPaginationFeature,
+    rowSortingFeature,
     type SortingState,
-    useReactTable,
+    sortFn_alphanumeric,
+    sortFn_basic,
+    sortFn_datetime,
+    sortFn_text,
+    tableFeatures,
+    useTable,
 } from '@tanstack/react-table';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 
-interface DataTableProps<T> {
+const dataTableFeatures = tableFeatures({
+    rowSortingFeature,
+    rowPaginationFeature,
+    sortedRowModel: createSortedRowModel(),
+    paginatedRowModel: createPaginatedRowModel(),
+    // The table picks one of these automatically, depending on the values of the column
+    sortFns: {
+        alphanumeric: sortFn_alphanumeric,
+        basic: sortFn_basic,
+        datetime: sortFn_datetime,
+        text: sortFn_text,
+    },
+});
+
+export type DataTableColumnDef<T extends RowData> = ColumnDef<typeof dataTableFeatures, T>;
+
+interface DataTableProps<T extends RowData> {
     data: T[];
-    columns: ColumnDef<T>[];
+    columns: DataTableColumnDef<T>[];
     pageSize?: number;
     initialSorting?: SortingState;
     onRowClick?: (row: T) => void;
 }
 
-export const DataTable = <T,>({ columns, data, pageSize = 10, initialSorting = [], onRowClick }: DataTableProps<T>) => {
+export const DataTable = <T extends RowData>({
+    columns,
+    data,
+    pageSize = 10,
+    initialSorting = [],
+    onRowClick,
+}: DataTableProps<T>) => {
     const [sorting, setSorting] = useState<SortingState>(initialSorting);
     const [pagination, setPagination] = useState<PaginationState>({
         pageIndex: 0,
         pageSize: pageSize,
     });
-    const table = useReactTable({
+
+    // Preferred over an effect: https://react.dev/learn/you-might-not-need-an-effect#adjusting-some-state-when-a-prop-changes
+    if (pagination.pageSize !== pageSize) {
+        setPagination({ pageIndex: 0, pageSize });
+    }
+
+    const table = useTable({
+        features: dataTableFeatures,
         data: data,
         columns: columns,
         onSortingChange: setSorting,
-        getCoreRowModel: getCoreRowModel(),
-        getPaginationRowModel: getPaginationRowModel(),
-        getSortedRowModel: getSortedRowModel(),
-        getFilteredRowModel: getFilteredRowModel(),
         onPaginationChange: setPagination,
         state: {
             sorting,
             pagination,
         },
     });
-
-    useEffect(() => {
-        setPagination({
-            pageIndex: 0,
-            pageSize: pageSize,
-        });
-    }, [pageSize]);
 
     return (
         <div className="flex h-full w-full flex-col overflow-auto">
@@ -78,7 +102,7 @@ export const DataTable = <T,>({ columns, data, pageSize = 10, initialSorting = [
                                     onClick={() => onRowClick?.(row.original)}
                                     className={cn({ 'cursor-pointer': Boolean(onRowClick) })}
                                 >
-                                    {row.getVisibleCells().map((cell) => (
+                                    {row.getAllCells().map((cell) => (
                                         <TableCell key={cell.id}>
                                             {flexRender(cell.column.columnDef.cell, cell.getContext())}
                                         </TableCell>
@@ -95,7 +119,7 @@ export const DataTable = <T,>({ columns, data, pageSize = 10, initialSorting = [
                     </TableBody>
                 </Table>
             </div>
-            <div className="flex-shrink-0 flex-grow-0 items-center justify-end space-x-2 py-4">
+            <div className="shrink-0 grow-0 items-center justify-end space-x-2 py-4">
                 <div className="space-x-2">
                     <Button
                         variant="outline"
