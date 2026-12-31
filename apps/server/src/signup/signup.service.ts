@@ -1,4 +1,4 @@
-import { Language, type Prisma, TokenType, type User, UserState } from '@boilerplate/prisma';
+import { Language, TokenType, type User, UserState } from '@boilerplate/prisma';
 import { Injectable } from '@nestjs/common';
 import type { FastifyRequest } from 'fastify';
 import * as uuid from 'uuid';
@@ -38,30 +38,22 @@ export class SignupService {
             throw new HTTPError({ statusCode: HttpStatusCode.BAD_REQUEST, message: 'Incomplete Request' });
         }
 
-        const existingUser = await this.databaseUserService.find({ email });
-
-        if (existingUser) {
-            if (existingUser.state === UserState.UNVERIFIED || existingUser.state === UserState.VERIFIED) {
-                await this.initiateEmailVerification(existingUser);
-            } else {
-                this.mailService.sendEmailAlreadyExistsEmail(existingUser);
-            }
-            return true;
-        } else {
-            const user: Prisma.UserCreateInput = {
-                email: email,
-                settings: {
-                    create: {
-                        notificationsEnabled: true,
-                        language: language ? language : Language.EN,
-                    },
+        const user = await this.databaseUserService.findByEmailOrCreate({
+            email,
+            settings: {
+                create: {
+                    notificationsEnabled: true,
+                    language,
                 },
-            };
+            },
+        });
 
-            const createdUser = await this.databaseUserService.create(user);
-
-            await this.initiateEmailVerification(createdUser);
+        if (user.state === UserState.UNVERIFIED || user.state === UserState.VERIFIED) {
+            await this.initiateEmailVerification(user);
+        } else {
+            this.mailService.sendEmailAlreadyExistsEmail(user);
         }
+
         return true;
     }
 
@@ -136,44 +128,49 @@ export class SignupService {
             { email: user.email },
         );
 
-        const lastestToken = await this.prisma.token.findFirst({
-            where: {
-                type: TokenType.EMAIL_VERIFICATION,
-                userId: user.id,
-            },
-            orderBy: {
-                createdAt: 'desc',
-            },
-        });
-        if (lastestToken) {
+        await this.prisma.$transaction(async (transaction) => {
+            // Parallel requests wait here for each other, otherwise all of them would pass the interval check
+            await transaction.$queryRaw`SELECT "id" FROM "User" WHERE "id" = ${user.id} FOR UPDATE`;
+
+            const latestToken = await transaction.token.findFirst({
+                where: {
+                    type: TokenType.EMAIL_VERIFICATION,
+                    userId: user.id,
+                },
+                orderBy: {
+                    createdAt: 'desc',
+                },
+            });
             if (
-                (Date.now() - lastestToken.createdAt.getTime()) / 1000 <
-                this.appConfigService.emailVerificationResendInterval
+                latestToken &&
+                (Date.now() - latestToken.createdAt.getTime()) / 1000 <
+                    this.appConfigService.emailVerificationResendInterval
             ) {
                 throw new HTTPError({
                     statusCode: HttpStatusCode.TOO_MANY_REQUESTS,
                     message: 'Email verification resend interval not reached',
                 });
             }
-        }
 
-        await this.prisma.token.updateMany({
-            where: {
-                userId: user.id,
-                type: TokenType.EMAIL_VERIFICATION,
-            },
-            data: {
-                valid: false,
-            },
+            await transaction.token.updateMany({
+                where: {
+                    userId: user.id,
+                    type: TokenType.EMAIL_VERIFICATION,
+                },
+                data: {
+                    valid: false,
+                },
+            });
+            await transaction.token.create({
+                data: {
+                    userId: user.id,
+                    hashedSecret: this.jwtService.getSha256Hash(secret),
+                    type: TokenType.EMAIL_VERIFICATION,
+                    expiresAt,
+                },
+            });
         });
-        await this.prisma.token.create({
-            data: {
-                userId: user.id,
-                hashedSecret: this.jwtService.getSha256Hash(secret),
-                type: TokenType.EMAIL_VERIFICATION,
-                expiresAt,
-            },
-        });
+
         this.mailService.sendEmailConfirmationEmail(user, token);
     }
 }

@@ -1,9 +1,14 @@
 import assert from 'node:assert';
-import { type Prisma, type Token, TokenType, type User, UserSettings, UserState } from '@boilerplate/prisma';
+import { Prisma, type Token, TokenType, type User, UserSettings, UserState } from '@boilerplate/prisma';
 import type { PublicUser, SanitizedUserWithSettings } from '@boilerplate/types';
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '@/database/prisma.service';
 import type { UserWithSettings } from '@/types/prisma';
+
+/** See https://www.prisma.io/docs/orm/reference/error-reference#p2002 */
+const isUniqueConstraintError = (error: unknown): boolean =>
+    error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002';
+
 @Injectable()
 export class DatabaseUserService {
     constructor(private prisma: PrismaService) {}
@@ -192,6 +197,21 @@ export class DatabaseUserService {
         });
 
         return createdUser;
+    }
+
+    async findByEmailOrCreate(data: Prisma.UserCreateInput): Promise<UserWithSettings> {
+        const existingUser = await this.findByEmail(data.email);
+        if (existingUser) return existingUser;
+
+        try {
+            return await this.create(data);
+        } catch (error) {
+            // A parallel request can create the same user between the search and the creation
+            const userCreatedInParallel = isUniqueConstraintError(error) ? await this.findByEmail(data.email) : null;
+            if (!userCreatedInParallel) throw error;
+
+            return userCreatedInParallel;
+        }
     }
 
     async connectGoogleAccount({ user, googleOAuthId }: { user: User; googleOAuthId: string }): Promise<User> {

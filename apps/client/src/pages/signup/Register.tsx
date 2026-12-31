@@ -82,7 +82,7 @@ export default function Register() {
                         />
                     )}
                 />
-                <Button type="submit" className="w-full">
+                <Button type="submit" className="w-full" loading={registerMutation.isPending}>
                     <Translation>createAccount</Translation>
                 </Button>
             </form>
