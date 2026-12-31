@@ -17,15 +17,15 @@ export default function Register() {
     const navigate = useNavigate();
     const registerMutation = useMutation({
         mutationFn: register,
-        onSuccess: async () => {
+        onSuccess: async (_response, { email }) => {
+            sessionStorage.setItem('registerEmail', email);
+            sessionStorage.setItem('registerEmailSentAt', String(Date.now()));
             await queryClient.invalidateQueries();
             await navigate('/register/success');
         },
     });
 
     const handleSubmit = (data: RegisterFormValues) => {
-        sessionStorage.setItem('registerEmail', data.email);
-        sessionStorage.setItem('registerEmailSentAt', String(Date.now()));
         console.log(data);
         registerMutation.mutate(data);
     };

@@ -7,6 +7,7 @@ const frontendEnvsResponseSchema = z.object({
     PLAUSIBLE_HOST_URL: z.string().optional(),
     SENTRY_FRONTEND_DSN: z.string().optional(),
     ENVIRONMENT_NAME: z.string(),
+    EMAIL_VERIFICATION_RESEND_INTERVAL: z.number(),
     IMPRINT_CONTACT_1: z.string().optional(),
     IMPRINT_CONTACT_2: z.string().optional(),
     IMPRINT_CONTACT_3: z.string().optional(),

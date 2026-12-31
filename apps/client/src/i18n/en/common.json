@@ -67,6 +67,7 @@
     "resendEmailConfirmation.emailResend": "Another email has been sent to {{lastSendEmail}}. Please check your inbox.",
     "resendEmailConfirmation.resendButton": "Send confirmation email again",
     "resendEmailConfirmation.resendButtonDisabled": "Send confirmation email again in {{secondsUntilEmailCanBeResent}}s",
+    "resendEmailConfirmation.resendError": "The confirmation email could not be sent. Please try again in a moment.",
     "resendEmailConfirmation.emailInvalid": "Enter a valid email",
     "resendEmailConfirmation.emailRequired": "Email is required",
     "save": "Save",

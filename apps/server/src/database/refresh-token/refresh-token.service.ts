@@ -59,7 +59,7 @@ export class RefreshTokenService {
     }
 
     public async invalidateRefreshToken(refreshToken: string) {
-        await this.prisma.refreshToken.update({
+        await this.prisma.refreshToken.updateMany({
             where: {
                 token: refreshToken,
             },

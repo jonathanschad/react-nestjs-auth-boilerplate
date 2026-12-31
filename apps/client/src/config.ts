@@ -4,6 +4,8 @@ interface Config {
     PLAUSIBLE_HOST_URL: string | null;
     SENTRY_FRONTEND_DSN: string | null;
     ENVIRONMENT_NAME: string | null;
+    /** In seconds */
+    EMAIL_VERIFICATION_RESEND_INTERVAL: number;
     IMPRINT_CONTACT_1: string;
     IMPRINT_CONTACT_2: string;
     IMPRINT_CONTACT_3: string;
@@ -17,6 +19,7 @@ export const config: Config = {
     PLAUSIBLE_HOST_URL: null,
     SENTRY_FRONTEND_DSN: null,
     ENVIRONMENT_NAME: null,
+    EMAIL_VERIFICATION_RESEND_INTERVAL: 20,
     IMPRINT_CONTACT_1: '',
     IMPRINT_CONTACT_2: '',
     IMPRINT_CONTACT_3: '',
