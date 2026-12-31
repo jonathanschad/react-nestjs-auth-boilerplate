@@ -38,10 +38,15 @@ export interface ButtonProps
 }
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-    ({ className, variant, size, asChild = false, loading = false, ...props }, ref) => {
+    ({ className, variant, size, asChild = false, loading = false, disabled, ...props }, ref) => {
         const Comp = asChild ? Slot : 'button';
         return (
-            <Comp className={cn(buttonVariants({ variant, size, className }))} ref={ref} {...props}>
+            <Comp
+                className={cn(buttonVariants({ variant, size, className }))}
+                ref={ref}
+                disabled={disabled || loading}
+                {...props}
+            >
                 {loading && <LoadingSpinner className="justify-self-start mr-2 w-4 h-4" />}
                 {props.children}
             </Comp>
