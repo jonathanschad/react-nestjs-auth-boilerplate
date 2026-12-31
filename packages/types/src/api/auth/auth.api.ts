@@ -80,7 +80,7 @@ export const authContract = oc.prefix('/auth').router({
     logout: oc
         .route({ method: 'POST', path: '/logout' })
         .input(z.object({}))
-        .output(z.object({ success: z.boolean() })),
+        .output(z.object({ success: z.boolean(), accessToken: z.null() })),
     refreshToken: oc.route({ method: 'GET', path: '/refresh-token' }).output(z.object({ accessToken: z.string() })),
     google: googleContract,
 });

@@ -41,8 +41,7 @@ export class AuthController {
         return implement(api.auth.logout).handler(async () => {
             const accessToken = this.jwtService.extractAccessTokenFromHeader(req);
             const refreshToken = this.jwtService.extractRefreshTokenFromCookie(req);
-            await this.authService.logout({ response: res, accessToken, refreshToken });
-            return { success: true };
+            return await this.authService.logout({ response: res, accessToken, refreshToken });
         });
     }
 
