@@ -11,6 +11,11 @@ import { RefreshTokenService } from '@/database/refresh-token/refresh-token.serv
 import { DatabaseUserService } from '@/database/user/user.service';
 import HttpStatusCode, { HTTPError } from '@/util/httpHandlers';
 
+/** Covers the refresh and the logout route, because the logout has to invalidate the refresh token as well. */
+const REFRESH_TOKEN_COOKIE_PATH = '/api/auth';
+/** Browsers of users who logged in before the path was changed still have a cookie here, which would take precedence. */
+const LEGACY_REFRESH_TOKEN_COOKIE_PATH = '/api/auth/refresh-token';
+
 @Injectable()
 export class AuthService {
     constructor(
@@ -51,7 +56,8 @@ export class AuthService {
             await this.refreshTokenService.invalidateRefreshToken(refreshToken);
         }
 
-        void res.clearCookie('refreshToken', { path: '/api/auth/refresh-token' });
+        void res.clearCookie('refreshToken', { path: LEGACY_REFRESH_TOKEN_COOKIE_PATH });
+        void res.clearCookie('refreshToken', { path: REFRESH_TOKEN_COOKIE_PATH });
         return { success: true, accessToken: null };
     }
 
@@ -112,11 +118,12 @@ export class AuthService {
     }
 
     private setRefreshTokenCookie(res: FastifyReply, refreshToken: string, remember?: boolean) {
+        void res.clearCookie('refreshToken', { path: LEGACY_REFRESH_TOKEN_COOKIE_PATH });
         void res.cookie('refreshToken', refreshToken, {
             httpOnly: true, // Important: makes the cookie inaccessible to client-side JavaScript
             secure: process.env.NODE_ENV === 'production', // Cookies sent over HTTPS only in production
             sameSite: 'strict', // Strictly same site
-            path: '/api/auth/refresh-token', // Specify the path if needed
+            path: REFRESH_TOKEN_COOKIE_PATH,
             maxAge: remember ? 30 * 24 * 60 * 60 * 1000 : undefined, // Cookie expiration in milliseconds (matches token expiration)
         });
     }

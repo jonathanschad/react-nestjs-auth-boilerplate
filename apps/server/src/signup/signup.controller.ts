@@ -12,6 +12,9 @@ import { SignupService } from '@/signup/signup.service';
 import type { UserWithSettings } from '@/types/prisma';
 import HttpStatusCode, { HTTPError } from '@/util/httpHandlers';
 
+/** Without it, the confirmation page would disappear before anyone could read it. */
+const EMAIL_CONFIRMATION_DELAY_MS = 3000;
+
 @Controller()
 export class SignupController {
     constructor(
@@ -60,7 +63,7 @@ export class SignupController {
                 throw new HTTPError({ statusCode: HttpStatusCode.BAD_REQUEST, message: 'Token missing' });
             }
 
-            await new Promise((resolve) => setTimeout(resolve, 5000));
+            await new Promise((resolve) => setTimeout(resolve, EMAIL_CONFIRMATION_DELAY_MS));
 
             const user = await this.signupService.verifyEmailToken(input.token);
             const result = await this.authService.signInUser({ res: res, user, remember: true });

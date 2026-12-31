@@ -44,6 +44,7 @@ export class AppController {
                 PLAUSIBLE_HOST_URL: this.appConfigService.plausibleHostUrl ?? undefined,
                 SENTRY_FRONTEND_DSN: this.appConfigService.sentryFrontendDsn ?? undefined,
                 ENVIRONMENT_NAME: this.appConfigService.nodeEnv,
+                EMAIL_VERIFICATION_RESEND_INTERVAL: this.appConfigService.emailVerificationResendInterval,
                 IMPRINT_CONTACT_1: this.appConfigService.imprintContact1,
                 IMPRINT_CONTACT_2: this.appConfigService.imprintContact2,
                 IMPRINT_CONTACT_3: this.appConfigService.imprintContact3,

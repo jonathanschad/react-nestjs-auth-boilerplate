@@ -3,19 +3,17 @@ import { Button } from '@boilerplate/ui/components/button';
 import { useAppForm } from '@boilerplate/ui/form/useAppForm';
 import { Translation } from '@boilerplate/ui/i18n/Translation';
 import { useMutation } from '@tanstack/react-query';
-import { Send } from 'lucide-react';
+import { AlertCircle, Send } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { resendVerificationEmail } from '@/api/auth/useResendVerificationEmail';
+import { config } from '@/config';
 import {
     type ResendEmailConfirmationFormValues,
     resendEmailConfirmationFormOptions,
 } from '@/forms/resend-email-confirmation';
 
-const SECONDS_UNTIL_EMAIL_CAN_BE_RESENT = 10 as const;
-
 export const ResendEmailConfirmation = ({ email }: { email?: string | null }) => {
-    const [lastSendEmail, setLastSendEmail] = useState<string | undefined>();
     const registeredEmail = email ?? sessionStorage.getItem('registerEmail');
     const [registerEmailSentAt, setRegisterEmailSentAt] = useState(
         new Date(parseInt(sessionStorage.getItem('registerEmailSentAt') ?? '0', 10)),
@@ -25,18 +23,20 @@ export const ResendEmailConfirmation = ({ email }: { email?: string | null }) =>
     const { t } = useTranslation('common');
     const resendEmailVerification = useMutation({
         mutationFn: resendVerificationEmail,
+        onSuccess: () => {
+            sessionStorage.setItem('registerEmailSentAt', String(Date.now()));
+            setRegisterEmailSentAt(new Date());
+        },
     });
 
     const handleResendEmail = (values: ResendEmailConfirmationFormValues) => {
-        sessionStorage.setItem('registerEmailSentAt', String(Date.now()));
-        setRegisterEmailSentAt(new Date());
-        resendEmailVerification.mutate({ email: values.email }, { onSuccess: () => setLastSendEmail(values.email) });
+        resendEmailVerification.mutate({ email: values.email });
     };
 
     useEffect(() => {
         const calculateTimeUntilEmailCanBeResent = () => {
             const secondsSinceEmailWasSent = Math.floor((Date.now() - registerEmailSentAt.getTime()) / 1000);
-            const secondsUntil = Math.max(SECONDS_UNTIL_EMAIL_CAN_BE_RESENT - secondsSinceEmailWasSent, 0);
+            const secondsUntil = Math.max(config.EMAIL_VERIFICATION_RESEND_INTERVAL - secondsSinceEmailWasSent, 0);
             setSecondsUntilEmailCanBeResent(secondsUntil);
         };
         calculateTimeUntilEmailCanBeResent();
@@ -57,13 +57,21 @@ export const ResendEmailConfirmation = ({ email }: { email?: string | null }) =>
 
     return (
         <div className="w-full">
-            {lastSendEmail && (
+            {resendEmailVerification.isSuccess && (
                 <Alert variant="success">
                     <Send className="h-4 w-4" />
                     <AlertDescription>
-                        <Translation translationParams={{ lastSendEmail }}>
+                        <Translation translationParams={{ lastSendEmail: resendEmailVerification.variables.email }}>
                             resendEmailConfirmation.emailResend
                         </Translation>
+                    </AlertDescription>
+                </Alert>
+            )}
+            {resendEmailVerification.isError && (
+                <Alert variant="destructive">
+                    <AlertCircle className="h-4 w-4" />
+                    <AlertDescription>
+                        <Translation>resendEmailConfirmation.resendError</Translation>
                     </AlertDescription>
                 </Alert>
             )}
@@ -92,7 +100,10 @@ export const ResendEmailConfirmation = ({ email }: { email?: string | null }) =>
                 <Button
                     className="mt-4 w-full"
                     type="submit"
-                    disabled={!form.state.isValid || secondsUntilEmailCanBeResent > 0}
+                    loading={resendEmailVerification.isPending}
+                    disabled={
+                        !form.state.isValid || resendEmailVerification.isPending || secondsUntilEmailCanBeResent > 0
+                    }
                 >
                     <Translation translationParams={{ secondsUntilEmailCanBeResent }}>
                         {secondsUntilEmailCanBeResent > 0
